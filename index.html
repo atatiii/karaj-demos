@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گالری دموهای اختصاصی کسب‌وکارهای کرج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182235;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #34d399;
+      --radius: 18px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      min-height: 100svh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .panel {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .preset-btn:hover, .preset-btn:focus-visible {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .field input:focus {
+      border-color: var(--accent);
+    }
+    .field input[dir="ltr"] {
+      text-align: left;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .card-banner {
+      height: 84px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+    }
+    .banner-salon { background: linear-gradient(135deg, #3c2620 0%, #c5a059 100%); }
+    .banner-boutique { background: linear-gradient(135deg, #1c1917 0%, #9a4a35 100%); }
+    .banner-realestate { background: linear-gradient(135deg, #0f2942 0%, #0d8a6a 100%); }
+    .banner-lawyer { background: linear-gradient(135deg, #0f172a 0%, #92711f 100%); }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-open {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--text);
+      color: #090d16;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: opacity 0.2s ease;
+    }
+    .btn-open:hover { opacity: 0.9; }
+    .btn-copy {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-copy:hover { border-color: var(--accent); }
+    .query-preview {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0b1120;
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .query-code {
+      direction: ltr;
+      text-align: left;
+      color: var(--emerald);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      word-break: break-all;
+    }
+    .wa-test-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .wa-test-link {
+      color: var(--emerald);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <span>نسخه سبک و موبایل‌محور</span>
+        <span aria-hidden="true">•</span>
+        <span>کرج</span>
+      </div>
+      <h1>پیش‌نمایش وب‌سایت اختصاصی <span data-biz-name>کسب‌وکارهای کرج</span></h1>
+      <p class="subtitle">
+        نام، شماره موبایل و آدرس کسب‌وکار را وارد کنید تا هر ۴ دمو بلافاصله با اطلاعات اختصاصی و لینک مستقیم واتساپ ساخته شوند.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="customizer-title">
+      <div class="panel-header">
+        <h2 class="panel-title" id="customizer-title">تنظیم سریع پارامترهای اختصاصی</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-preset="test">تست کرج</button>
+          <button type="button" class="preset-btn" data-preset="salon">سالن گوهردشت</button>
+          <button type="button" class="preset-btn" data-preset="estate">املاک عظیمیه</button>
+          <button type="button" class="preset-btn" data-preset="clear">پاک کردن</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="input-name">نام کسب‌وکار (name)</label>
+          <input id="input-name" type="text" placeholder="مثلاً: سالن زیبایی نیلوفر">
+        </div>
+        <div class="field">
+          <label for="input-phone">شماره موبایل واتساپ (phone)</label>
+          <input id="input-phone" type="tel" dir="ltr" placeholder="09123456789">
+        </div>
+        <div class="field">
+          <label for="input-addr">آدرس در کرج (addr)</label>
+          <input id="input-addr" type="text" placeholder="گوهردشت، بلوار آزادی">
+        </div>
+      </div>
+
+      <div class="query-preview">
+        <span>پارامترهای فعال لینک:</span>
+        <span class="query-code" id="query-preview-text">بدون پارامتر (مقادیر پیش‌فرض کرج)</span>
+      </div>
+      <div class="wa-test-row">
+        <span>شماره واتساپ نرمال‌شده: <strong id="wa-normalized-text">—</strong></span>
+        <a id="wa-direct-link" class="wa-test-link" data-wa-link data-wa-text="سلام، برای مشاهده دمو اختصاصی {name} پیام می‌دهم." href="#">تست لینک واتساپ ↗</a>
+      </div>
+    </section>
+
+    <main class="cards">
+      <article class="demo-card">
+        <div class="card-banner banner-salon">
+          <span class="card-tag">زیبایی و نوبت‌دهی</span>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/>
+            <path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2>سالن زیبایی و نوبت‌دهی آنلاین</h2>
+          <p>منوی دسته‌بندی‌شده خدمات با تعرفه تومانی، انتخاب خدمت، روز، ساعت و ارسال فوری درخواست نوبت در واتساپ.</p>
+          <div class="card-actions">
+            <a class="btn-open" data-demo-file="salon.html" href="salon.html">مشاهده دمو سالن</a>
+            <button type="button" class="btn-copy" data-copy-file="salon.html">کپی لینک</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-banner banner-boutique">
+          <span class="card-tag">فروشگاه پوشاک</span>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 7l3-3h6l3 3 2 2-3 2-1-1v10H8V10l-1 1-3-2 2-2z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2>بوتیک پوشاک و سبد خرید واتساپی</h2>
+          <p>کاتالوگ ۶ محصول با فیلتر دسته‌بندی، انتخاب سایز و رنگ، سبد خرید کشویی زنده و ثبت سفارش یک‌کلیکی در واتساپ.</p>
+          <div class="card-actions">
+            <a class="btn-open" data-demo-file="boutique.html" href="boutique.html">مشاهده دمو بوتیک</a>
+            <button type="button" class="btn-copy" data-copy-file="boutique.html">کپی لینک</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-banner banner-realestate">
+          <span class="card-tag">املاک کرج</span>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2>پورتال فایلینگ املاک کرج</h2>
+          <p>۶ فایل واقعی مناطق گوهردشت، عظیمیه، مهرشهر و جهانشهر با فیلتر معامله، محله، بودجه و دکمه استعلام واتساپی هر فایل.</p>
+          <div class="card-actions">
+            <a class="btn-open" data-demo-file="realestate.html" href="realestate.html">مشاهده دمو املاک</a>
+            <button type="button" class="btn-copy" data-copy-file="realestate.html">کپی لینک</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-banner banner-lawyer">
+          <span class="card-tag">دفتر وکالت</span>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7z"/>
+            <path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2>دفتر وکالت و رزرو وقت مشاوره</h2>
+          <p>طراحی رسمی و معتبر، حوزه‌های تخصصی وکالت، آمار اعتماد، آدرس دفتر کرج و فرم رزرو وقت مشاوره حضوری یا تلفنی.</p>
+          <div class="card-actions">
+            <a class="btn-open" data-demo-file="lawyer.html" href="lawyer.html">مشاهده دمو وکالت</a>
+            <button type="button" class="btn-copy" data-copy-file="lawyer.html">کپی لینک</button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      ساخته‌شده برای بارگذاری زیر ۱ ثانیه روی اینترنت موبایل • بدون تصویر خارجی
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const url = KarajDemo.getUrlParams();
+      const cfg = KarajDemo.init({
+        defaultName: 'کسب‌وکارهای کرج',
+        defaultPhone: '09123456789',
+        defaultAddr: 'گوهردشت، کرج',
+        showTopBar: Boolean(url.name),
+        topBarTheme: 'dark'
+      });
+
+      const nameInput = document.getElementById('input-name');
+      const phoneInput = document.getElementById('input-phone');
+      const addrInput = document.getElementById('input-addr');
+      const queryPreview = document.getElementById('query-preview-text');
+      const waNormEl = document.getElementById('wa-normalized-text');
+      const waDirectLink = document.getElementById('wa-direct-link');
+      const bizNameEl = document.querySelector('[data-biz-name]');
+
+      nameInput.value = url.name;
+      phoneInput.value = url.phone;
+      addrInput.value = url.addr;
+
+      function buildQuery() {
+        const params = new URLSearchParams();
+        if (nameInput.value.trim()) params.set('name', nameInput.value.trim());
+        if (phoneInput.value.trim()) params.set('phone', phoneInput.value.trim());
+        if (addrInput.value.trim()) params.set('addr', addrInput.value.trim());
+        const qs = params.toString();
+        return qs ? '?' + qs : '';
+      }
+
+      function syncLinks() {
+        const qs = buildQuery();
+        document.querySelectorAll('[data-demo-file]').forEach((a) => {
+          a.setAttribute('href', a.getAttribute('data-demo-file') + qs);
+        });
+        queryPreview.textContent = qs || 'بدون پارامتر (مقادیر پیش‌فرض کرج)';
+
+        const currentName = nameInput.value.trim() || 'کسب‌وکارهای کرج';
+        bizNameEl.textContent = currentName;
+
+        const norm = KarajDemo.normalizeIranMobile(phoneInput.value.trim() || cfg.displayPhone);
+        waNormEl.textContent = norm || 'شماره موبایل نامعتبر';
+        if (norm) {
+          waDirectLink.setAttribute('href', KarajDemo.buildWhatsAppUrl(norm, 'سلام، برای مشاهده دمو اختصاصی ' + currentName + ' پیام می‌دهم.'));
+        }
+      }
+
+      [nameInput, phoneInput, addrInput].forEach((input) => {
+        input.addEventListener('input', syncLinks);
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-preset');
+          if (type === 'test') {
+            nameInput.value = 'تست_کرج';
+            phoneInput.value = '09123456789';
+            addrInput.value = 'گوهردشت،_کرج';
+          } else if (type === 'salon') {
+            nameInput.value = 'سالن زیبایی رزگلد';
+            phoneInput.value = '09124681234';
+            addrInput.value = 'گوهردشت، بلوار آزادی، پلاک ۱۲۴';
+          } else if (type === 'estate') {
+            nameInput.value = 'مسکن بزرگ عظیمیه';
+            phoneInput.value = '09123619876';
+            addrInput.value = 'عظیمیه، میدان مهران، ساختمان پارس';
+          } else {
+            nameInput.value = '';
+            phoneInput.value = '';
+            addrInput.value = '';
+          }
+          syncLinks();
+        });
+      });
+
+      document.querySelectorAll('[data-copy-file]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const file = btn.getAttribute('data-copy-file');
+          const fullUrl = new URL(file + buildQuery(), window.location.href).href;
+          try {
+            await navigator.clipboard.writeText(fullUrl);
+            const old = btn.textContent;
+            btn.textContent = 'کپی شد ✓';
+            setTimeout(() => { btn.textContent = old; }, 1600);
+          } catch {
+            btn.textContent = 'آماده شد';
+          }
+        });
+      });
+
+      syncLinks();
+    })();
+  </script>
+</body>
+</html>

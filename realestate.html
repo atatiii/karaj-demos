@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>املاک کرج | پورتال فایل‌های ویژه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0f2942;
+      --navy-2: #163a5c;
+      --emerald: #0d8a6a;
+      --emerald-soft: rgba(13, 138, 106, 0.12);
+      --ink: #0f172a;
+      --muted: #5a6a7e;
+      --border: rgba(15, 41, 66, 0.1);
+      --radius: 18px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 44px;
+    }
+    .hero {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 62%, #0c5e4d 100%);
+      color: #ffffff;
+      padding: 24px 18px 26px;
+      border-radius: 0 0 26px 26px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #c6f6e7;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    .hero-addr {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    .filter-card {
+      margin: -16px 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(15, 41, 66, 0.08);
+    }
+    .deal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .deal-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .deal-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .filter-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .f-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .f-field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .f-field select:focus { border-color: var(--emerald); }
+    .results-bar {
+      padding: 0 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .reset-link {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border: 0;
+      background: transparent;
+      color: var(--emerald);
+      cursor: pointer;
+    }
+    .listing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 0 14px;
+    }
+    @media (min-width: 640px) {
+      .listing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .prop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(15, 41, 66, 0.05);
+    }
+    .prop-header {
+      height: 118px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #fff;
+    }
+    .prop-top-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .badge-deal {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(13, 138, 106, 0.92);
+      color: #fff;
+    }
+    .badge-rent {
+      background: rgba(15, 41, 66, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .badge-code {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #f8fafc;
+    }
+    .prop-hood {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .prop-svg {
+      position: absolute;
+      inset-inline-end: 14px;
+      bottom: 8px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .prop-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .prop-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--navy);
+    }
+    .prop-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .prop-subprice {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .prop-cta {
+      margin-top: auto;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+    .prop-cta:hover { background: var(--navy-2); }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .office-footer {
+      margin: 20px 14px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="trust-pill">فایلینگ به‌روز مناطق کرج</span>
+        <span style="font-size:12px;opacity:0.85;" data-biz-phone dir="ltr">۰۹۱۲-۳۴۵-۶۷۸۹</span>
+      </div>
+      <h1 data-biz-name>املاک بزرگ البرز کرج</h1>
+      <p class="hero-addr" data-biz-addr>کرج، عظیمیه، میدان مهران</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-emerald" data-wa-link data-wa-text="سلام، برای مشاوره خرید یا اجاره ملک از {name} پیام می‌دهم.">مشاوره سریع در واتساپ</a>
+        <a href="#" class="btn btn-ghost" data-tel-link>تماس با دفتر</a>
+      </div>
+    </header>
+
+    <section class="filter-card" aria-label="فیلتر فایل‌های ملکی">
+      <div class="deal-tabs" role="tablist" aria-label="نوع معامله">
+        <button type="button" class="deal-btn active" role="tab" aria-selected="true" data-deal="همه">همه فایل‌ها</button>
+        <button type="button" class="deal-btn" role="tab" aria-selected="false" data-deal="خرید">خرید و فروش</button>
+        <button type="button" class="deal-btn" role="tab" aria-selected="false" data-deal="رهن و اجاره">رهن و اجاره</button>
+      </div>
+      <div class="filter-grid">
+        <div class="f-field">
+          <label for="filter-hood">محله کرج</label>
+          <select id="filter-hood">
+            <option value="همه">همه محله‌ها</option>
+            <option value="گوهردشت">گوهردشت</option>
+            <option value="عظیمیه">عظیمیه</option>
+            <option value="مهرشهر">مهرشهر</option>
+            <option value="جهانشهر">جهانشهر</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="filter-meter">حداقل متراژ</label>
+          <select id="filter-meter">
+            <option value="0">همه متراژها</option>
+            <option value="95">۹۵ متر به بالا</option>
+            <option value="125">۱۲۵ متر به بالا</option>
+            <option value="160">۱۶۰ متر به بالا</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="filter-budget">حداکثر بودجه خرید</label>
+          <select id="filter-budget">
+            <option value="0">بدون محدودیت</option>
+            <option value="6500">تا ۶.۵ میلیارد</option>
+            <option value="10000">تا ۱۰ میلیارد</option>
+            <option value="16000">تا ۱۶ میلیارد</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="results-count">۶ فایل فعال</span>
+      <button type="button" class="reset-link" id="reset-filters-btn">حذف فیلترها</button>
+    </div>
+
+    <main>
+      <section class="listing-grid" id="listing-grid" aria-label="لیست فایل‌های املاک"></section>
+
+      <footer class="office-footer">
+        <div>
+          <strong data-biz-name>املاک بزرگ البرز کرج</strong>
+          <div style="color:var(--muted);margin-top:4px;" data-biz-addr>کرج، عظیمیه، میدان مهران</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="#" class="btn btn-emerald" data-wa-link data-wa-text="سلام، برای سپردن یا استعلام ملک به {name} پیام می‌دهم.">واتساپ دفتر</a>
+          <a href="#" class="btn" style="background:var(--bg);color:var(--navy);" data-tel-link>تماس</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const cfg = KarajDemo.init({
+        defaultName: 'املاک بزرگ البرز کرج',
+        defaultPhone: '09123456789',
+        defaultAddr: 'کرج، عظیمیه، میدان مهران',
+        titleSuffix: 'پورتال فایلینگ کرج',
+        topBarTheme: 'dark'
+      });
+
+      const PROPERTIES = [
+        {
+          code: '۱۰۱',
+          deal: 'خرید',
+          hood: 'گوهردشت',
+          title: 'آپارتمان ۱۱۵ متری نوساز، فاز یک گوهردشت',
+          meter: 115,
+          rooms: 2,
+          floor: 'طبقه ۴ • آسانسور و پارکینگ',
+          priceLabel: '۶ میلیارد و ۲۱۰ میلیون تومان',
+          subPrice: 'متری ۵۴ میلیون تومان • سند تک‌برگ',
+          budgetMillion: 6210,
+          gradient: 'linear-gradient(135deg, #102a43 0%, #1d5b79 100%)'
+        },
+        {
+          code: '۱۰۲',
+          deal: 'خرید',
+          hood: 'عظیمیه',
+          title: 'واحد ۱۴۸ متری ۳ خواب، دید کوهستان عظیمیه',
+          meter: 148,
+          rooms: 3,
+          floor: 'طبقه ۵ • لابی مجلل و ۲ پارکینگ',
+          priceLabel: '۹ میلیارد و ۸۰۰ میلیون تومان',
+          subPrice: 'متری ۶۶.۲ میلیون تومان • کلیدنخورده',
+          budgetMillion: 9800,
+          gradient: 'linear-gradient(135deg, #0d3b66 0%, #0d8a6a 100%)'
+        },
+        {
+          code: '۱۰۳',
+          deal: 'رهن و اجاره',
+          hood: 'مهرشهر',
+          title: 'آپارتمان ۱۳۰ متری دنج، بلوار ارم مهرشهر',
+          meter: 130,
+          rooms: 2,
+          floor: 'طبقه ۳ • مشاعات سبز و سرایداری',
+          priceLabel: 'رهن ۶۰۰ میلیون • اجاره ۱۸ میلیون',
+          subPrice: 'قابل تبدیل تا ۱ میلیارد رهن کامل',
+          budgetMillion: 1200,
+          gradient: 'linear-gradient(135deg, #134e4a 0%, #0f766e 100%)'
+        },
+        {
+          code: '۱۰۴',
+          deal: 'خرید',
+          hood: 'جهانشهر',
+          title: 'واحد ۹۸ متری خوش‌نقشه، نزدیک پارک فاتح',
+          meter: 98,
+          rooms: 2,
+          floor: 'طبقه ۲ • نورگیر جنوبی و انباری',
+          priceLabel: '۵ میلیارد و ۴۹۰ میلیون تومان',
+          subPrice: 'متری ۵۶ میلیون تومان • آماده تخلیه',
+          budgetMillion: 5490,
+          gradient: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)'
+        },
+        {
+          code: '۱۰۵',
+          deal: 'خرید',
+          hood: 'مهرشهر',
+          title: 'پنت‌هاوس ۱۸۵ متری تراس‌دار، فاز ۲ مهرشهر',
+          meter: 185,
+          rooms: 3,
+          floor: 'طبقه ۶ • روف‌گاردن و مستر روم',
+          priceLabel: '۱۴ میلیارد و ۵۰۰ میلیون تومان',
+          subPrice: 'متری ۷۸.۳ میلیون تومان • تک‌واحدی',
+          budgetMillion: 14500,
+          gradient: 'linear-gradient(135deg, #0f2942 0%, #14532d 100%)'
+        },
+        {
+          code: '۱۰۶',
+          deal: 'رهن و اجاره',
+          hood: 'جهانشهر',
+          title: 'آپارتمان ۱۱۰ متری بازسازی‌شده، میدان مدنی',
+          meter: 110,
+          rooms: 2,
+          floor: 'طبقه ۴ • کابینت نئوکلاسیک و پارکینگ',
+          priceLabel: 'رهن کامل ۱ میلیارد و ۵۰ میلیون تومان',
+          subPrice: 'تخلیه فوری • دسترسی عالی به مترو',
+          budgetMillion: 1050,
+          gradient: 'linear-gradient(135deg, #172554 0%, #0f766e 100%)'
+        }
+      ];
+
+      let activeDeal = 'همه';
+      const hoodSelect = document.getElementById('filter-hood');
+      const meterSelect = document.getElementById('filter-meter');
+      const budgetSelect = document.getElementById('filter-budget');
+      const gridEl = document.getElementById('listing-grid');
+      const countEl = document.getElementById('results-count');
+
+      function renderListings() {
+        const hood = hoodSelect.value;
+        const minMeter = Number(meterSelect.value);
+        const maxBudget = Number(budgetSelect.value);
+
+        const filtered = PROPERTIES.filter((p) => {
+          if (activeDeal !== 'همه' && p.deal !== activeDeal) return false;
+          if (hood !== 'همه' && p.hood !== hood) return false;
+          if (minMeter > 0 && p.meter < minMeter) return false;
+          if (maxBudget > 0 && p.deal === 'خرید' && p.budgetMillion > maxBudget) return false;
+          return true;
+        });
+
+        countEl.textContent = KarajDemo.toPersianDigits(filtered.length) + ' فایل فعال';
+        gridEl.textContent = '';
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'با این فیلترها فایلی پیدا نشد. فیلترها را تغییر دهید یا حذف کنید.';
+          gridEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'prop-card';
+
+          const header = document.createElement('div');
+          header.className = 'prop-header';
+          header.style.background = p.gradient;
+
+          const topTags = document.createElement('div');
+          topTags.className = 'prop-top-tags';
+
+          const dealBadge = document.createElement('span');
+          dealBadge.className = 'badge-deal' + (p.deal === 'رهن و اجاره' ? ' badge-rent' : '');
+          dealBadge.textContent = p.deal;
+
+          const codeBadge = document.createElement('span');
+          codeBadge.className = 'badge-code';
+          codeBadge.textContent = 'کد ' + p.code;
+
+          topTags.appendChild(dealBadge);
+          topTags.appendChild(codeBadge);
+
+          const hoodEl = document.createElement('div');
+          hoodEl.className = 'prop-hood';
+          hoodEl.textContent = 'کرج، ' + p.hood;
+
+          const svgBg = document.createElement('div');
+          svgBg.className = 'prop-svg';
+          svgBg.innerHTML = '<svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h2v2H9zM13 10h2v2h-2zM9 14h2v2H9zM13 14h2v2h-2z"/></svg>';
+
+          header.appendChild(topTags);
+          header.appendChild(hoodEl);
+          header.appendChild(svgBg);
+
+          const body = document.createElement('div');
+          body.className = 'prop-body';
+
+          const title = document.createElement('h2');
+          title.className = 'prop-title';
+          title.textContent = p.title;
+
+          const specs = document.createElement('div');
+          specs.className = 'spec-row';
+          [
+            KarajDemo.toPersianDigits(p.meter) + ' متر',
+            KarajDemo.toPersianDigits(p.rooms) + ' خواب',
+            p.floor
+          ].forEach((s) => {
+            const chip = document.createElement('span');
+            chip.className = 'spec-chip';
+            chip.textContent = s;
+            specs.appendChild(chip);
+          });
+
+          const priceWrap = document.createElement('div');
+          const priceEl = document.createElement('div');
+          priceEl.className = 'prop-price';
+          priceEl.textContent = p.priceLabel;
+          const subEl = document.createElement('div');
+          subEl.className = 'prop-subprice';
+          subEl.textContent = p.subPrice;
+          priceWrap.appendChild(priceEl);
+          priceWrap.appendChild(subEl);
+
+          const msg = [
+            'سلام وقت بخیر،',
+            'برای استعلام وضعیت و هماهنگی بازدید فایل زیر از ' + cfg.name + ' پیام می‌دهم:',
+            '• کد فایل: ' + p.code,
+            '• عنوان: ' + p.title,
+            '• محدوده: کرج، ' + p.hood,
+            '• قیمت: ' + p.priceLabel
+          ].join('\n');
+
+          const cta = document.createElement('a');
+          cta.className = 'prop-cta';
+          cta.setAttribute('href', cfg.buildWhatsAppUrl(msg) || '#');
+          cta.setAttribute('target', '_blank');
+          cta.setAttribute('rel', 'noopener noreferrer');
+          cta.textContent = 'استعلام و بازدید در واتساپ';
+
+          body.appendChild(title);
+          body.appendChild(specs);
+          body.appendChild(priceWrap);
+          body.appendChild(cta);
+
+          card.appendChild(header);
+          card.appendChild(body);
+          gridEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.deal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDeal = btn.getAttribute('data-deal');
+          document.querySelectorAll('.deal-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          renderListings();
+        });
+      });
+
+      [hoodSelect, meterSelect, budgetSelect].forEach((sel) => {
+        sel.addEventListener('change', renderListings);
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        activeDeal = 'همه';
+        document.querySelectorAll('.deal-btn').forEach((b) => {
+          const on = b.getAttribute('data-deal') === 'همه';
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        hoodSelect.value = 'همه';
+        meterSelect.value = '0';
+        budgetSelect.value = '0';
+        renderListings();
+      });
+
+      renderListings();
+    })();
+  </script>
+</body>
+</html>

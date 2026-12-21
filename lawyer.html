@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دفتر وکالت | رزرو وقت مشاوره حقوقی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+    .hero {
+      padding: 28px 18px 26px;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.16), transparent 55%),
+                  linear-gradient(160deg, #0f172a 0%, #17233d 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: #f3d77c;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .hero-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c76b 0%, #c49b2c 100%);
+      color: #0f172a;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-wa {
+      background: #15803d;
+      color: #fff;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .section {
+      padding: 8px 16px 14px;
+    }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .practice-card {
+      text-align: right;
+      font-family: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .practice-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.1), var(--surface));
+    }
+    .practice-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: #f3d77c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .practice-card h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .practice-card p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .field-group {
+      margin-bottom: 13px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .chip-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #f8e4a0;
+    }
+    .input, .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--gold); }
+    .textarea { min-height: 76px; resize: vertical; }
+    .error-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: #f87171;
+      margin-bottom: 8px;
+    }
+    .office-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .office-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .office-key { color: var(--muted); white-space: nowrap; }
+    .office-val { font-weight: 600; text-align: left; }
+
+    /* Native Modal Dialog */
+    dialog.confirm-dialog {
+      width: min(370px, calc(100vw - 32px));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    dialog.confirm-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.confirm-dialog::backdrop {
+      background: rgba(5, 8, 16, 0.72);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-title {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #f3d77c;
+      text-align: center;
+    }
+    .dialog-box {
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.85;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="crest">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v18M5 7h14M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7zM19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7zM8 21h8"/>
+        </svg>
+        <span>وکیل پایه یک دادگستری • استان البرز</span>
+      </div>
+      <h1 data-biz-name>دفتر وکالت و مشاوره حقوقی عدل کرج</h1>
+      <p class="hero-desc">
+        مشاوره تخصصی حقوقی، تنظیم قراردادها و قبول وکالت در دعاوی ملکی، خانواده و کیفری با وقت قبلی در کرج.
+      </p>
+      <div class="hero-actions">
+        <a href="#consult-section" class="btn btn-gold">رزرو وقت مشاوره</a>
+        <a href="#" class="btn btn-outline" data-tel-link>تماس با دفتر</a>
+      </div>
+    </header>
+
+    <section class="stats-row" aria-label="آمار و سوابق دفتر">
+      <div class="stat-card">
+        <div class="stat-num">۱۴+ سال</div>
+        <div class="stat-lbl">سابقه وکالت</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">۴۸۰+</div>
+        <div class="stat-lbl">پرونده مختومه</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">۹۶٪</div>
+        <div class="stat-lbl">رضایت موکلین</div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" aria-labelledby="areas-heading">
+        <h2 class="section-title" id="areas-heading">حوزه‌های تخصصی وکالت</h2>
+        <div class="practice-grid" id="practice-grid">
+          <button type="button" class="practice-card active" data-area="دعاوی ملکی و ثبتی">
+            <span class="practice-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <h3>ملکی</h3>
+            <p>الزام به تنظیم سند، خلع ید، سرقفلی، مشارکت در ساخت و دعاوی ثبتی.</p>
+          </button>
+
+          <button type="button" class="practice-card" data-area="دعاوی خانواده">
+            <span class="practice-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M15 15c2.4.2 5 1.7 5 5"/></svg>
+            </span>
+            <h3>خانواده</h3>
+            <p>مهریه، نفقه، حضانت، طلاق توافقی و پیگیری حقوقی پرونده‌های خانواده.</p>
+          </button>
+
+          <button type="button" class="practice-card" data-area="تنظیم قراردادها و امور تجاری">
+            <span class="practice-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+            <h3>قراردادها</h3>
+            <p>تنظیم و بررسی قراردادهای تجاری، مشارکت، پیش‌فروش و مطالبه خسارت.</p>
+          </button>
+
+          <button type="button" class="practice-card" data-area="دعاوی کیفری">
+            <span class="practice-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7l7-4z"/></svg>
+            </span>
+            <h3>کیفری</h3>
+            <p>کلاهبرداری، خیانت در امانت، جعل، چک بلامحل و دفاع تخصصی در دادسرا.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="consult-section" aria-labelledby="consult-heading">
+        <h2 class="section-title" id="consult-heading">درخواست وقت مشاوره</h2>
+        <form class="form-card" id="consult-form" novalidate>
+          <div class="field-group">
+            <label for="selected-area-input">موضوع پرونده</label>
+            <input id="selected-area-input" class="input" type="text" value="دعاوی ملکی و ثبتی" readonly>
+          </div>
+
+          <div class="field-group">
+            <label>نوع مشاوره</label>
+            <div class="seg-row" id="mode-picker">
+              <button type="button" class="chip-btn active" data-mode="حضوری در دفتر کرج">حضوری در دفتر</button>
+              <button type="button" class="chip-btn" data-mode="مشاوره تلفنی">مشاوره تلفنی</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>بازه زمانی پیشنهادی</label>
+            <div class="slot-grid" id="slot-picker">
+              <button type="button" class="chip-btn active" data-slot="امروز ۱۶:۳۰">امروز ۱۶:۳۰</button>
+              <button type="button" class="chip-btn" data-slot="امروز ۱۸:۰۰">امروز ۱۸:۰۰</button>
+              <button type="button" class="chip-btn" data-slot="فردا ۱۰:۳۰">فردا ۱۰:۳۰</button>
+              <button type="button" class="chip-btn" data-slot="فردا ۱۶:۳۰">فردا ۱۶:۳۰</button>
+              <button type="button" class="chip-btn" data-slot="فردا ۱۸:۰۰">فردا ۱۸:۰۰</button>
+              <button type="button" class="chip-btn" data-slot="پس‌فردا ۱۷:۰۰">پس‌فردا ۱۷:۰۰</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="client-name">نام و نام خانوادگی</label>
+            <input id="client-name" class="input" type="text" autocomplete="name" placeholder="مثلاً: امیرحسین رضایی">
+          </div>
+
+          <div class="field-group">
+            <label for="client-note">شرح کوتاه موضوع (اختیاری)</label>
+            <textarea id="client-note" class="textarea" placeholder="خلاصه کوتاهی از موضوع پرونده یا سوال خود بنویسید..."></textarea>
+          </div>
+
+          <div class="error-msg" id="consult-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="consult-submit-btn">
+            ثبت درخواست و ارسال در واتساپ
+          </button>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="office-heading">
+        <h2 class="section-title" id="office-heading">نشانی و اطلاعات دفتر کرج</h2>
+        <div class="office-card">
+          <div class="office-row">
+            <span class="office-key">نشانی دفتر</span>
+            <span class="office-val" data-biz-addr>کرج، طالقانی شمالی، برج میلاد</span>
+          </div>
+          <div class="office-row">
+            <span class="office-key">ساعات پاسخگویی</span>
+            <span class="office-val">شنبه تا چهارشنبه ۱۶:۰۰ تا ۲۰:۰۰</span>
+          </div>
+          <div class="office-row">
+            <span class="office-key">تلفن هماهنگی</span>
+            <span class="office-val" dir="ltr" data-biz-phone>۰۹۱۲-۳۴۵-۶۷۸۹</span>
+          </div>
+          <div class="hero-actions" style="margin-top:4px;">
+            <a href="#" class="btn btn-wa" data-wa-link data-wa-text="سلام، برای هماهنگی وقت مشاوره با {name} پیام می‌دهم.">پیام در واتساپ</a>
+            <a href="#" class="btn btn-outline" data-tel-link>تماس مستقیم</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="consult-dialog" class="confirm-dialog" closedby="any" aria-labelledby="consult-dialog-title">
+    <h1 class="dialog-title" id="consult-dialog-title">درخواست وقت مشاوره ثبت شد</h1>
+    <div class="dialog-box" id="consult-dialog-summary"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a id="consult-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">ارسال مستقیم در واتساپ</a>
+      <form method="dialog">
+        <button class="btn btn-outline" style="width:100%;" autofocus>بستن</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const cfg = KarajDemo.init({
+        defaultName: 'دفتر وکالت و مشاوره حقوقی عدل کرج',
+        defaultPhone: '09123456789',
+        defaultAddr: 'کرج، طالقانی شمالی، برج میلاد',
+        titleSuffix: 'رزرو وقت مشاوره حقوقی',
+        topBarTheme: 'dark'
+      });
+
+      let selectedArea = 'دعاوی ملکی و ثبتی';
+      let selectedMode = 'حضوری در دفتر کرج';
+      let selectedSlot = 'امروز ۱۶:۳۰';
+
+      const areaInput = document.getElementById('selected-area-input');
+      const nameInput = document.getElementById('client-name');
+      const noteInput = document.getElementById('client-note');
+      const errorEl = document.getElementById('consult-error');
+      const submitBtn = document.getElementById('consult-submit-btn');
+      const dialog = document.getElementById('consult-dialog');
+      const dialogSummary = document.getElementById('consult-dialog-summary');
+      const dialogWaLink = document.getElementById('consult-wa-link');
+
+      KarajDemo.setupDialogLightDismiss(dialog);
+
+      if (!cfg.hasPassedMobile) {
+        submitBtn.textContent = 'ثبت درخواست وقت مشاوره';
+      }
+
+      document.querySelectorAll('#practice-grid .practice-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedArea = card.getAttribute('data-area');
+          areaInput.value = selectedArea;
+          document.querySelectorAll('#practice-grid .practice-card').forEach((c) => c.classList.toggle('active', c === card));
+        });
+      });
+
+      document.querySelectorAll('#mode-picker .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('#mode-picker .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#slot-picker .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSlot = btn.getAttribute('data-slot');
+          document.querySelectorAll('#slot-picker .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('consult-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const clientName = nameInput.value.trim();
+        if (clientName.length < 2) {
+          errorEl.textContent = 'لطفاً نام و نام خانوادگی خود را وارد کنید.';
+          nameInput.focus();
+          return;
+        }
+        errorEl.textContent = '';
+
+        const note = noteInput.value.trim();
+        const lines = [
+          'سلام و احترام،',
+          'درخواست رزرو وقت مشاوره از صفحه ' + cfg.name + ':',
+          '• نام متقاضی: ' + clientName,
+          '• موضوع: ' + selectedArea,
+          '• نوع مشاوره: ' + selectedMode,
+          '• زمان پیشنهادی: ' + selectedSlot
+        ];
+        if (note) lines.push('• توضیح کوتاه: ' + note);
+
+        const waUrl = cfg.buildWhatsAppUrl(lines.join('\n'));
+        dialogSummary.textContent =
+          'متقاضی: ' + clientName + '\n' +
+          'موضوع: ' + selectedArea + '\n' +
+          'نوع مشاوره: ' + selectedMode + '\n' +
+          'زمان پیشنهادی: ' + selectedSlot +
+          (note ? '\nتوضیح: ' + note : '');
+
+        if (waUrl) {
+          dialogWaLink.setAttribute('href', waUrl);
+          dialogWaLink.style.display = 'inline-flex';
+        } else {
+          dialogWaLink.style.display = 'none';
+        }
+
+        if (cfg.hasPassedMobile && waUrl) {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+        dialog.showModal();
+      });
+    })();
+  </script>
+</body>
+</html>

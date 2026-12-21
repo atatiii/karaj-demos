@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سالن زیبایی | نوبت‌دهی آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f4ece1;
+      --ink: #221c18;
+      --muted: #76685d;
+      --gold: #b88c46;
+      --gold-deep: #8f692c;
+      --gold-soft: rgba(184, 140, 70, 0.14);
+      --rose-soft: #f6e7e2;
+      --border: rgba(34, 28, 24, 0.09);
+      --radius: 20px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #efe7dc;
+      color: var(--ink);
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100svh;
+      background: var(--bg);
+      box-shadow: 0 20px 60px rgba(34, 28, 24, 0.1);
+      padding-bottom: 36px;
+    }
+    .hero {
+      background: linear-gradient(155deg, #2b211c 0%, #4b352a 55%, #8a6439 100%);
+      color: #fffaf3;
+      padding: 26px 20px 28px;
+      border-radius: 0 0 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: -40px;
+      top: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(219, 179, 111, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 250, 243, 0.14);
+      border: 1px solid rgba(255, 250, 243, 0.2);
+      font-size: 11px;
+      font-weight: 600;
+      color: #f7dfc0;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f7d28b;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      position: relative;
+    }
+    .hero-addr {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: rgba(255, 250, 243, 0.82);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      border: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d7b16c 0%, #b88c46 100%);
+      color: #211912;
+    }
+    .btn-glass {
+      background: rgba(255, 250, 243, 0.14);
+      color: #fffaf3;
+      border: 1px solid rgba(255, 250, 243, 0.22);
+    }
+    .btn-wa {
+      background: #1f7a53;
+      color: #ffffff;
+    }
+    .section {
+      padding: 20px 16px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fffaf3;
+      border-color: var(--ink);
+    }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .service-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
+    }
+    .service-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .service-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .service-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .service-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-deep);
+      margin-top: 6px;
+    }
+    .pick-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 140, 70, 0.35);
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .service-card.selected .pick-btn {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 30px rgba(34, 28, 24, 0.05);
+    }
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+    }
+    .step-label:first-of-type { margin-top: 0; }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      color: var(--gold-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .selected-service-box {
+      background: var(--surface-warm);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .choice-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .choice-btn.active {
+      background: var(--ink);
+      color: #fffaf3;
+      border-color: var(--ink);
+    }
+    .name-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--gold); }
+    .error-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: #b91c1c;
+      margin: 6px 2px 10px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 14px;
+      border-radius: 16px;
+    }
+    .info-card {
+      background: var(--surface-warm);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .info-key { color: var(--muted); white-space: nowrap; }
+    .info-val { font-weight: 600; text-align: left; }
+    .contact-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Native Modal Dialog */
+    dialog.confirm-dialog {
+      width: min(360px, calc(100vw - 32px));
+      border: 0;
+      border-radius: 24px;
+      padding: 22px 20px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      font-family: inherit;
+    }
+    dialog.confirm-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.confirm-dialog::backdrop {
+      background: rgba(24, 18, 14, 0.58);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(31, 122, 83, 0.14);
+      color: #1f7a53;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .dialog-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .dialog-summary {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 12px 0 16px;
+      white-space: pre-line;
+    }
+    .dialog-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">نوبت‌دهی آنلاین VIP</span>
+        <span class="rating-pill" aria-label="امتیاز ۴.۹ از ۵">★ ۴.۹</span>
+      </div>
+      <h1 data-biz-name>سالن زیبایی رزگلد</h1>
+      <p class="hero-addr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span data-biz-addr>کرج، گوهردشت، بلوار آزادی</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#booking-section" class="btn btn-gold">رزرو نوبت آنلاین</a>
+        <a href="#" class="btn btn-glass" data-tel-link>تماس مستقیم</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="menu-heading">
+        <div class="section-head">
+          <h2 id="menu-heading">منوی خدمات و تعرفه‌ها</h2>
+          <span class="section-sub">انتخاب برای رزرو سریع</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="دسته‌بندی خدمات">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="رنگ و لایت">رنگ و لایت</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="کاشت ناخن">کاشت ناخن</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="میکاپ">میکاپ</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="فیشیال">فیشیال</button>
+        </div>
+
+        <div class="service-list" id="service-list"></div>
+      </section>
+
+      <section class="section" id="booking-section" aria-labelledby="booking-heading">
+        <div class="section-head">
+          <h2 id="booking-heading">درخواست نوبت آنلاین</h2>
+          <span class="section-sub">تایید سریع بدون معطلی</span>
+        </div>
+
+        <form class="booking-box" id="booking-form" novalidate>
+          <div class="step-label">
+            <span class="step-num">۱</span>
+            <span>خدمت انتخابی شما</span>
+          </div>
+          <div class="selected-service-box">
+            <strong id="selected-service-name">آمبره و بالیاژ تخصصی</strong>
+            <span id="selected-service-price" style="color:var(--gold-deep);font-weight:700;">۲,۸۰۰,۰۰۰ تومان</span>
+          </div>
+
+          <div class="step-label">
+            <span class="step-num">۲</span>
+            <span>انتخاب روز مراجعه</span>
+          </div>
+          <div class="chip-row" id="day-picker">
+            <button type="button" class="choice-btn active" data-day="امروز">امروز</button>
+            <button type="button" class="choice-btn" data-day="فردا">فردا</button>
+            <button type="button" class="choice-btn" data-day="پس‌فردا">پس‌فردا</button>
+          </div>
+
+          <div class="step-label">
+            <span class="step-num">۳</span>
+            <span>انتخاب ساعت</span>
+          </div>
+          <div class="time-grid" id="time-picker">
+            <button type="button" class="choice-btn" data-time="۱۰:۰۰">۱۰:۰۰</button>
+            <button type="button" class="choice-btn active" data-time="۱۱:۳۰">۱۱:۳۰</button>
+            <button type="button" class="choice-btn" data-time="۱۳:۰۰">۱۳:۰۰</button>
+            <button type="button" class="choice-btn" data-time="۱۵:۰۰">۱۵:۰۰</button>
+            <button type="button" class="choice-btn" data-time="۱۶:۳۰">۱۶:۳۰</button>
+            <button type="button" class="choice-btn" data-time="۱۸:۰۰">۱۸:۰۰</button>
+            <button type="button" class="choice-btn" data-time="۱۹:۳۰">۱۹:۳۰</button>
+            <button type="button" class="choice-btn" data-time="۲۰:۳۰">۲۰:۳۰</button>
+          </div>
+
+          <div class="step-label">
+            <span class="step-num">۴</span>
+            <label for="customer-name">نام و نام خانوادگی شما</label>
+          </div>
+          <input id="customer-name" class="name-input" type="text" autocomplete="name" placeholder="مثلاً: سارا محمدی">
+          <div class="error-msg" id="booking-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-wa submit-btn" id="booking-submit-btn">
+            ثبت نوبت و ارسال در واتساپ
+          </button>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="info-heading">
+        <div class="section-head">
+          <h2 id="info-heading">اطلاعات تماس و ساعات کاری</h2>
+        </div>
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-key">نشانی سالن</span>
+            <span class="info-val" data-biz-addr>کرج، گوهردشت، بلوار آزادی</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">ساعات پذیرش</span>
+            <span class="info-val">همه‌روزه ۱۰:۰۰ تا ۲۰:۳۰</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">شماره تماس</span>
+            <span class="info-val" dir="ltr" data-biz-phone>۰۹۱۲-۳۴۵-۶۷۸۹</span>
+          </div>
+          <div class="contact-strip">
+            <a href="#" class="btn btn-wa" data-wa-link data-wa-text="سلام، برای دریافت نوبت از {name} پیام می‌دهم.">پیام در واتساپ</a>
+            <a href="#" class="btn btn-outline" data-tel-link>تماس تلفنی</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </div>
+    <h1 class="dialog-title" id="dialog-title">درخواست نوبت شما ثبت شد</h1>
+    <div class="dialog-summary" id="dialog-summary"></div>
+    <div class="dialog-actions">
+      <a id="dialog-wa-fallback" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">ارسال جزئیات در واتساپ</a>
+      <form method="dialog">
+        <button class="btn btn-outline" style="width:100%;" autofocus>بستن</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const cfg = KarajDemo.init({
+        defaultName: 'سالن زیبایی رزگلد',
+        defaultPhone: '09123456789',
+        defaultAddr: 'کرج، گوهردشت، بلوار آزادی',
+        titleSuffix: 'نوبت‌دهی آنلاین',
+        topBarTheme: 'light'
+      });
+
+      const SERVICES = [
+        { id: 'c1', cat: 'رنگ و لایت', name: 'آمبره و بالیاژ تخصصی', duration: '۱۸۰ دقیقه', price: 2800000 },
+        { id: 'c2', cat: 'رنگ و لایت', name: 'مش و لایت فویلی با پلکس', duration: '۱۵۰ دقیقه', price: 2200000 },
+        { id: 'c3', cat: 'رنگ و لایت', name: 'رنگ ریشه و رنساژ ابریشمی', duration: '۶۰ دقیقه', price: 750000 },
+
+        { id: 'n1', cat: 'کاشت ناخن', name: 'کاشت پودر یا ژل + لاک‌ژل', duration: '۹۰ دقیقه', price: 680000 },
+        { id: 'n2', cat: 'کاشت ناخن', name: 'ترمیم ناخن با طراحی مینیمال', duration: '۷۵ دقیقه', price: 490000 },
+        { id: 'n3', cat: 'کاشت ناخن', name: 'لمینت و استحکام‌سازی ناخن طبیعی', duration: '۶۰ دقیقه', price: 450000 },
+
+        { id: 'm1', cat: 'میکاپ', name: 'میکاپ محفلی VIP (مواد اورجینال)', duration: '۹۰ دقیقه', price: 1950000 },
+        { id: 'm2', cat: 'میکاپ', name: 'شینیون اروپایی و خطی', duration: '۶۰ دقیقه', price: 1100000 },
+        { id: 'm3', cat: 'میکاپ', name: 'پکیج میکاپ و شینیون ویژه', duration: '۱۵۰ دقیقه', price: 2850000 },
+
+        { id: 'f1', cat: 'فیشیال', name: 'فیشیال کلاسیک و پاکسازی عمقی', duration: '۷۵ دقیقه', price: 950000 },
+        { id: 'f2', cat: 'فیشیال', name: 'آبرسانی تخصصی و هیدرودرمی', duration: '۹۰ دقیقه', price: 1350000 },
+        { id: 'f3', cat: 'فیشیال', name: 'کربوکسی‌تراپی و جوان‌سازی پوست', duration: '۶۰ دقیقه', price: 1200000 }
+      ];
+
+      let activeCategory = 'رنگ و لایت';
+      let selectedService = SERVICES[0];
+      let selectedDay = 'امروز';
+      let selectedTime = '۱۱:۳۰';
+
+      const listEl = document.getElementById('service-list');
+      const selectedNameEl = document.getElementById('selected-service-name');
+      const selectedPriceEl = document.getElementById('selected-service-price');
+      const formEl = document.getElementById('booking-form');
+      const customerInput = document.getElementById('customer-name');
+      const errorEl = document.getElementById('booking-error');
+      const submitBtn = document.getElementById('booking-submit-btn');
+      const dialog = document.getElementById('confirm-dialog');
+      const dialogSummary = document.getElementById('dialog-summary');
+      const dialogWaFallback = document.getElementById('dialog-wa-fallback');
+
+      KarajDemo.setupDialogLightDismiss(dialog);
+
+      if (!cfg.hasPassedMobile) {
+        submitBtn.textContent = 'ثبت قطعی درخواست نوبت';
+      }
+
+      function syncSelectedService() {
+        selectedNameEl.textContent = selectedService.name;
+        selectedPriceEl.textContent = KarajDemo.formatToman(selectedService.price);
+      }
+
+      function renderServices() {
+        listEl.textContent = '';
+        const items = SERVICES.filter((s) => s.cat === activeCategory);
+        items.forEach((svc) => {
+          const card = document.createElement('article');
+          card.className = 'service-card' + (svc.id === selectedService.id ? ' selected' : '');
+
+          const info = document.createElement('div');
+          info.className = 'service-info';
+
+          const title = document.createElement('h3');
+          title.className = 'service-title';
+          title.textContent = svc.name;
+
+          const meta = document.createElement('div');
+          meta.className = 'service-meta';
+          meta.textContent = 'مدت انجام: ' + svc.duration;
+
+          const price = document.createElement('div');
+          price.className = 'service-price';
+          price.textContent = KarajDemo.formatToman(svc.price);
+
+          info.appendChild(title);
+          info.appendChild(meta);
+          info.appendChild(price);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pick-btn';
+          btn.textContent = svc.id === selectedService.id ? 'انتخاب شد ✓' : 'انتخاب نوبت';
+          btn.addEventListener('click', () => {
+            selectedService = svc;
+            syncSelectedService();
+            renderServices();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          card.appendChild(info);
+          card.appendChild(btn);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', String(isActive));
+          });
+          renderServices();
+        });
+      });
+
+      document.querySelectorAll('#day-picker .choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDay = btn.getAttribute('data-day');
+          document.querySelectorAll('#day-picker .choice-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#time-picker .choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTime = btn.getAttribute('data-time');
+          document.querySelectorAll('#time-picker .choice-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const customerName = customerInput.value.trim();
+        if (customerName.length < 2) {
+          errorEl.textContent = 'لطفاً نام خود را وارد کنید تا نوبت به نام شما ثبت شود.';
+          customerInput.focus();
+          return;
+        }
+        errorEl.textContent = '';
+
+        const message = [
+          'سلام وقت بخیر 🌸',
+          'درخواست رزرو نوبت از صفحه آنلاین ' + cfg.name + ':',
+          '• نام مشتری: ' + customerName,
+          '• خدمت انتخابی: ' + selectedService.name + ' (' + KarajDemo.formatToman(selectedService.price) + ')',
+          '• روز: ' + selectedDay,
+          '• ساعت: ' + selectedTime
+        ].join('\n');
+
+        const waUrl = cfg.buildWhatsAppUrl(message);
+        dialogSummary.textContent =
+          'نام: ' + customerName + '\n' +
+          'خدمت: ' + selectedService.name + '\n' +
+          'زمان: ' + selectedDay + ' ساعت ' + selectedTime + '\n' +
+          'تعرفه: ' + KarajDemo.formatToman(selectedService.price);
+
+        if (waUrl) {
+          dialogWaFallback.setAttribute('href', waUrl);
+          dialogWaFallback.style.display = 'inline-flex';
+        } else {
+          dialogWaFallback.style.display = 'none';
+        }
+
+        if (cfg.hasPassedMobile && waUrl) {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+        dialog.showModal();
+      });
+
+      syncSelectedService();
+      renderServices();
+    })();
+  </script>
+</body>
+</html>
