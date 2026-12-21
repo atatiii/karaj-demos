@@ -10,178 +10,151 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1b2742;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --border: rgba(212, 175, 55, 0.2);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --radius: 18px;
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --navy: #14213D;
+      --navy-hover: #1E3158;
+      --bronze: #8C6D46;
+      --bronze-soft: #F6F1EA;
+      --muted: #5C6470;
+      --border: #E6E1D8;
+      --radius: 16px;
     }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      background: #EFECE6;
+      color: var(--navy);
       font-family: 'Vazirmatn', Tahoma, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
     .shell {
       width: 100%;
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      padding-bottom: 48px;
+      min-height: 100svh;
+      background: var(--bg);
+      padding-bottom: 44px;
     }
-    .hero {
-      padding: 28px 18px 26px;
-      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.16), transparent 55%),
-                  linear-gradient(160deg, #0f172a 0%, #17233d 100%);
+
+    /* Dignified Calm Header */
+    .legal-header {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
+      padding: 24px 18px 20px;
     }
-    .crest {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: #f3d77c;
-      font-size: 11px;
-      font-weight: 700;
+    .accent-rule {
+      width: 36px;
+      height: 2px;
+      background: var(--bronze);
       margin-bottom: 14px;
     }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
+    .legal-header h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.4;
+      color: var(--navy);
     }
-    .hero-desc {
-      margin: 0 0 18px;
+    .legal-sub {
+      margin: 0 0 14px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.75;
     }
-    .hero-actions {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 0;
-      cursor: pointer;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #e5c76b 0%, #c49b2c 100%);
-      color: #0f172a;
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border-subtle);
-    }
-    .btn-wa {
-      background: #15803d;
-      color: #fff;
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 16px;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-    .stat-num {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .section {
-      padding: 8px 16px 14px;
-    }
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 17px;
-      font-weight: 800;
+    .trust-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
     }
-    .section-title::before {
-      content: '';
-      width: 4px;
-      height: 18px;
-      border-radius: 999px;
-      background: var(--gold);
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .trust-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--bronze);
+    }
+
+    .section {
+      padding: 20px 18px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .section-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 2x2 Selectable Practice-Area Cards */
     .practice-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
     .practice-card {
       text-align: right;
       font-family: inherit;
       background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 14px;
-      color: var(--text);
+      color: var(--navy);
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .practice-card.active {
-      border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.1), var(--surface));
+      border-color: var(--navy);
+      box-shadow: 0 0 0 1px var(--navy);
     }
     .practice-icon {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--gold-soft);
-      color: #f3d77c;
+      background: var(--bronze-soft);
+      color: var(--bronze);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
     }
+    .practice-card.active .practice-icon {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
     .practice-card h3 {
       margin: 0 0 4px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
     }
     .practice-card p {
       margin: 0;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.55;
     }
+
+    /* Consultation Form */
     .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -189,18 +162,18 @@
       padding: 18px 16px;
     }
     .field-group {
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
-    .field-group label {
+    .field-group label, .group-lbl {
       display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
     }
-    .seg-row {
+    .mode-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
     .slot-grid {
@@ -213,45 +186,65 @@
       font-size: 12px;
       font-weight: 600;
       padding: 9px 6px;
-      border-radius: 11px;
-      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .chip-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: #f8e4a0;
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
     }
     .input, .textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
+      font-size: 13.5px;
+      color: var(--navy);
       background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
       outline: none;
     }
-    .input:focus, .textarea:focus { border-color: var(--gold); }
-    .textarea { min-height: 76px; resize: vertical; }
-    .error-msg {
+    .input:focus, .textarea:focus {
+      border-color: var(--navy);
+      background: var(--surface);
+    }
+    .textarea { min-height: 70px; resize: vertical; }
+    .err-msg {
       min-height: 18px;
       font-size: 12px;
-      color: #f87171;
+      color: #B91C1C;
       margin-bottom: 8px;
     }
+    .primary-btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .primary-btn:hover { background: var(--navy-hover); }
+
+    /* Karaj Office Block */
     .office-card {
       background: var(--surface);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
+      gap: 11px;
+      font-size: 12.5px;
     }
     .office-row {
       display: flex;
@@ -260,137 +253,145 @@
       gap: 12px;
     }
     .office-key { color: var(--muted); white-space: nowrap; }
-    .office-val { font-weight: 600; text-align: left; }
+    .office-val { font-weight: 600; text-align: left; color: var(--navy); }
+    .office-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .outline-btn-wa {
+      background: #EFF6F2;
+      border-color: #CDE2D5;
+      color: #1A623F;
+    }
 
     /* Native Modal Dialog */
     dialog.confirm-dialog {
-      width: min(370px, calc(100vw - 32px));
+      width: min(360px, calc(100vw - 32px));
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 22px 20px;
       background: var(--surface);
-      color: var(--text);
+      color: var(--navy);
       font-family: inherit;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(20, 33, 61, 0.16);
     }
-    dialog.confirm-dialog:modal {
-      overscroll-behavior: contain;
-    }
+    dialog.confirm-dialog:modal { overscroll-behavior: contain; }
     dialog.confirm-dialog::backdrop {
-      background: rgba(5, 8, 16, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(20, 33, 61, 0.42);
+      backdrop-filter: blur(4px);
       overflow: hidden;
       overscroll-behavior: contain;
     }
     .dialog-title {
       margin: 0 0 10px;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      color: #f3d77c;
       text-align: center;
+      color: var(--navy);
     }
-    .dialog-box {
+    .dialog-summary {
       background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.85;
       white-space: pre-line;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <header class="hero">
-      <div class="crest">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 3v18M5 7h14M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7zM19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7zM8 21h8"/>
-        </svg>
-        <span>وکیل پایه یک دادگستری • استان البرز</span>
-      </div>
-      <h1 data-biz-name>دفتر وکالت و مشاوره حقوقی عدل کرج</h1>
-      <p class="hero-desc">
-        مشاوره تخصصی حقوقی، تنظیم قراردادها و قبول وکالت در دعاوی ملکی، خانواده و کیفری با وقت قبلی در کرج.
-      </p>
-      <div class="hero-actions">
-        <a href="#consult-section" class="btn btn-gold">رزرو وقت مشاوره</a>
-        <a href="#" class="btn btn-outline" data-tel-link>تماس با دفتر</a>
+    <header class="legal-header">
+      <div class="accent-rule" aria-hidden="true"></div>
+      <h1 data-biz-name>دفتر وکالت عدل کرج</h1>
+      <p class="legal-sub">دفتر وکالت و مشاوره حقوقی • کرج</p>
+      <div class="trust-bar">
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>مشاوره حضوری و تلفنی</span>
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>پیگیری تخصصی پرونده</span>
       </div>
     </header>
 
-    <section class="stats-row" aria-label="آمار و سوابق دفتر">
-      <div class="stat-card">
-        <div class="stat-num">۱۴+ سال</div>
-        <div class="stat-lbl">سابقه وکالت</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">۴۸۰+</div>
-        <div class="stat-lbl">پرونده مختومه</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">۹۶٪</div>
-        <div class="stat-lbl">رضایت موکلین</div>
-      </div>
-    </section>
-
     <main>
       <section class="section" aria-labelledby="areas-heading">
-        <h2 class="section-title" id="areas-heading">حوزه‌های تخصصی وکالت</h2>
+        <div class="section-head">
+          <h2 id="areas-heading">حوزه‌های تخصصی</h2>
+          <span class="section-note">موضوع مشاوره را انتخاب کنید</span>
+        </div>
         <div class="practice-grid" id="practice-grid">
-          <button type="button" class="practice-card active" data-area="دعاوی ملکی و ثبتی">
+          <button type="button" class="practice-card active" data-area="ملکی و ثبتی">
             <span class="practice-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/><path d="M9 21v-6h6v6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/><path d="M9 21v-6h6v6"/></svg>
             </span>
-            <h3>ملکی</h3>
-            <p>الزام به تنظیم سند، خلع ید، سرقفلی، مشارکت در ساخت و دعاوی ثبتی.</p>
+            <h3>ملکی و ثبتی</h3>
+            <p>الزام به تنظیم سند، خلع ید، مشارکت و دعاوی ثبتی</p>
           </button>
 
-          <button type="button" class="practice-card" data-area="دعاوی خانواده">
+          <button type="button" class="practice-card" data-area="خانواده">
             <span class="practice-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M15 15c2.4.2 5 1.7 5 5"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><path d="M15 15c2.4.2 5 1.7 5 5"/></svg>
             </span>
             <h3>خانواده</h3>
-            <p>مهریه، نفقه، حضانت، طلاق توافقی و پیگیری حقوقی پرونده‌های خانواده.</p>
+            <p>مهریه، نفقه، حضانت و پرونده‌های خانواده</p>
           </button>
 
-          <button type="button" class="practice-card" data-area="تنظیم قراردادها و امور تجاری">
+          <button type="button" class="practice-card" data-area="قراردادها و شرکت‌ها">
             <span class="practice-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
             </span>
-            <h3>قراردادها</h3>
-            <p>تنظیم و بررسی قراردادهای تجاری، مشارکت، پیش‌فروش و مطالبه خسارت.</p>
+            <h3>قراردادها و شرکت‌ها</h3>
+            <p>تنظیم و بررسی قراردادهای تجاری و حقوقی</p>
           </button>
 
-          <button type="button" class="practice-card" data-area="دعاوی کیفری">
+          <button type="button" class="practice-card" data-area="کیفری">
             <span class="practice-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7l7-4z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7l7-4z"/></svg>
             </span>
             <h3>کیفری</h3>
-            <p>کلاهبرداری، خیانت در امانت، جعل، چک بلامحل و دفاع تخصصی در دادسرا.</p>
+            <p>دفاع تخصصی در دادسرا و محاکم کیفری</p>
           </button>
         </div>
       </section>
 
-      <section class="section" id="consult-section" aria-labelledby="consult-heading">
-        <h2 class="section-title" id="consult-heading">درخواست وقت مشاوره</h2>
+      <section class="section" aria-labelledby="consult-heading">
+        <div class="section-head">
+          <h2 id="consult-heading">رزرو وقت مشاوره</h2>
+        </div>
         <form class="form-card" id="consult-form" novalidate>
           <div class="field-group">
-            <label for="selected-area-input">موضوع پرونده</label>
-            <input id="selected-area-input" class="input" type="text" value="دعاوی ملکی و ثبتی" readonly>
+            <label for="selected-area">موضوع انتخابی</label>
+            <input id="selected-area" class="input" type="text" value="ملکی و ثبتی" readonly>
           </div>
 
           <div class="field-group">
-            <label>نوع مشاوره</label>
-            <div class="seg-row" id="mode-picker">
+            <span class="group-lbl">نوع مشاوره</span>
+            <div class="mode-row" id="mode-picker">
               <button type="button" class="chip-btn active" data-mode="حضوری در دفتر کرج">حضوری در دفتر</button>
               <button type="button" class="chip-btn" data-mode="مشاوره تلفنی">مشاوره تلفنی</button>
             </div>
           </div>
 
           <div class="field-group">
-            <label>بازه زمانی پیشنهادی</label>
+            <span class="group-lbl">بازه زمانی پیشنهادی</span>
             <div class="slot-grid" id="slot-picker">
               <button type="button" class="chip-btn active" data-slot="امروز ۱۶:۳۰">امروز ۱۶:۳۰</button>
               <button type="button" class="chip-btn" data-slot="امروز ۱۸:۰۰">امروز ۱۸:۰۰</button>
@@ -407,36 +408,38 @@
           </div>
 
           <div class="field-group">
-            <label for="client-note">شرح کوتاه موضوع (اختیاری)</label>
-            <textarea id="client-note" class="textarea" placeholder="خلاصه کوتاهی از موضوع پرونده یا سوال خود بنویسید..."></textarea>
+            <label for="client-note">توضیح کوتاه (اختیاری)</label>
+            <textarea id="client-note" class="textarea" placeholder="شرح مختصری از موضوع پرونده..."></textarea>
           </div>
 
-          <div class="error-msg" id="consult-error" role="alert"></div>
+          <div class="err-msg" id="consult-error" role="alert"></div>
 
-          <button type="submit" class="btn btn-gold" style="width:100%;" id="consult-submit-btn">
-            ثبت درخواست و ارسال در واتساپ
+          <button type="submit" class="primary-btn" id="consult-submit-btn">
+            ثبت درخواست مشاوره در واتساپ
           </button>
         </form>
       </section>
 
       <section class="section" aria-labelledby="office-heading">
-        <h2 class="section-title" id="office-heading">نشانی و اطلاعات دفتر کرج</h2>
+        <div class="section-head">
+          <h2 id="office-heading">نشانی و ساعات پاسخگویی</h2>
+        </div>
         <div class="office-card">
           <div class="office-row">
             <span class="office-key">نشانی دفتر</span>
             <span class="office-val" data-biz-addr>کرج، طالقانی شمالی، برج میلاد</span>
           </div>
           <div class="office-row">
-            <span class="office-key">ساعات پاسخگویی</span>
+            <span class="office-key">ساعات پذیرش</span>
             <span class="office-val">شنبه تا چهارشنبه ۱۶:۰۰ تا ۲۰:۰۰</span>
           </div>
           <div class="office-row">
             <span class="office-key">تلفن هماهنگی</span>
             <span class="office-val" dir="ltr" data-biz-phone>۰۹۱۲-۳۴۵-۶۷۸۹</span>
           </div>
-          <div class="hero-actions" style="margin-top:4px;">
-            <a href="#" class="btn btn-wa" data-wa-link data-wa-text="سلام، برای هماهنگی وقت مشاوره با {name} پیام می‌دهم.">پیام در واتساپ</a>
-            <a href="#" class="btn btn-outline" data-tel-link>تماس مستقیم</a>
+          <div class="office-actions">
+            <a href="#" class="outline-btn outline-btn-wa" data-wa-link data-wa-text="سلام، برای هماهنگی وقت مشاوره با {name} پیام می‌دهم.">پیام در واتساپ</a>
+            <a href="#" class="outline-btn" data-tel-link>تماس مستقیم</a>
           </div>
         </div>
       </section>
@@ -444,12 +447,12 @@
   </div>
 
   <dialog id="consult-dialog" class="confirm-dialog" closedby="any" aria-labelledby="consult-dialog-title">
-    <h1 class="dialog-title" id="consult-dialog-title">درخواست وقت مشاوره ثبت شد</h1>
-    <div class="dialog-box" id="consult-dialog-summary"></div>
+    <h1 class="dialog-title" id="consult-dialog-title">درخواست مشاوره ثبت شد</h1>
+    <div class="dialog-summary" id="consult-dialog-summary"></div>
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <a id="consult-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">ارسال مستقیم در واتساپ</a>
+      <a id="consult-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="outline-btn outline-btn-wa">ارسال در واتساپ</a>
       <form method="dialog">
-        <button class="btn btn-outline" style="width:100%;" autofocus>بستن</button>
+        <button class="outline-btn" style="width:100%;" autofocus>بستن</button>
       </form>
     </div>
   </dialog>
@@ -458,18 +461,18 @@
   <script>
     (function () {
       const cfg = KarajDemo.init({
-        defaultName: 'دفتر وکالت و مشاوره حقوقی عدل کرج',
+        defaultName: 'دفتر وکالت عدل کرج',
         defaultPhone: '09123456789',
         defaultAddr: 'کرج، طالقانی شمالی، برج میلاد',
-        titleSuffix: 'رزرو وقت مشاوره حقوقی',
-        topBarTheme: 'dark'
+        titleSuffix: 'دفتر وکالت و مشاوره حقوقی',
+        topBarTheme: 'light'
       });
 
-      let selectedArea = 'دعاوی ملکی و ثبتی';
+      let selectedArea = 'ملکی و ثبتی';
       let selectedMode = 'حضوری در دفتر کرج';
       let selectedSlot = 'امروز ۱۶:۳۰';
 
-      const areaInput = document.getElementById('selected-area-input');
+      const areaInput = document.getElementById('selected-area');
       const nameInput = document.getElementById('client-name');
       const noteInput = document.getElementById('client-note');
       const errorEl = document.getElementById('consult-error');
@@ -519,13 +522,13 @@
         const note = noteInput.value.trim();
         const lines = [
           'سلام و احترام،',
-          'درخواست رزرو وقت مشاوره از صفحه ' + cfg.name + ':',
-          '• نام متقاضی: ' + clientName,
+          'درخواست وقت مشاوره از ' + cfg.name + ':',
+          '• متقاضی: ' + clientName,
           '• موضوع: ' + selectedArea,
           '• نوع مشاوره: ' + selectedMode,
           '• زمان پیشنهادی: ' + selectedSlot
         ];
-        if (note) lines.push('• توضیح کوتاه: ' + note);
+        if (note) lines.push('• توضیح: ' + note);
 
         const waUrl = cfg.buildWhatsAppUrl(lines.join('\n'));
         dialogSummary.textContent =

@@ -10,19 +10,17 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --ink: #161514;
-      --muted: #706b65;
-      --accent: #9a4a35;
-      --accent-soft: #f5e9e5;
-      --border: rgba(22, 21, 20, 0.1);
-      --radius: 18px;
+      --bg: #FFFFFF;
+      --stone: #F5F4F0;
+      --ink: #111111;
+      --muted: #6E6D68;
+      --border: #E5E5E0;
+      --radius: 14px;
     }
     html, body {
       margin: 0;
       padding: 0;
-      background: #efede8;
+      background: var(--stone);
       color: var(--ink);
       font-family: 'Vazirmatn', Tahoma, sans-serif;
       overflow-x: hidden;
@@ -34,201 +32,189 @@
       margin: 0 auto;
       min-height: 100svh;
       background: var(--bg);
-      padding-bottom: 96px;
+      padding-bottom: 92px;
     }
-    .topbar-header {
-      padding: 18px 16px 14px;
+
+    /* Fashion-House Minimal Header */
+    .house-header {
+      padding: 20px 16px 14px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 20px;
+    .house-brand h1 {
+      margin: 0 0 3px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .brand-sub {
-      margin: 2px 0 0;
+    .house-brand p {
+      margin: 0;
       font-size: 12px;
       color: var(--muted);
     }
-    .cart-trigger {
-      position: relative;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
+      justify-content: center;
+      text-decoration: none;
       cursor: pointer;
-      white-space: nowrap;
+      position: relative;
+      transition: background 0.16s ease;
     }
-    .cart-count {
-      min-width: 20px;
-      height: 20px;
-      padding: 0 5px;
+    .header-icon-btn:hover { background: var(--stone); }
+    .bag-badge {
+      position: absolute;
+      top: -4px;
+      inset-inline-end: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
       border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .editorial-banner {
-      margin: 14px 16px 0;
-      padding: 20px 18px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #1d1a18 0%, #3d2c26 60%, #7d4030 100%);
-      color: #fbfaf8;
+
+    /* Minimal Horizontal Category Tabs */
+    .cat-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .editorial-banner h2 {
-      margin: 4px 0 6px;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .editorial-banner p {
-      margin: 0;
-      font-size: 12px;
-      color: rgba(251, 250, 248, 0.8);
-      line-height: 1.65;
-    }
-    .season-tag {
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: #f3c4b5;
-      font-weight: 700;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
+      gap: 18px;
       overflow-x: auto;
-      padding: 14px 16px 8px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
       scrollbar-width: none;
     }
-    .filter-bar::-webkit-scrollbar { display: none; }
-    .filter-pill {
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 12px 2px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
       color: var(--muted);
-      cursor: pointer;
       white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease;
     }
-    .filter-pill.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+    .cat-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+      font-weight: 700;
     }
-    .product-grid {
+
+    /* 2-Column Mobile Editorial Grid */
+    .lookbook-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      padding: 8px 16px 16px;
+      padding: 16px;
     }
-    @media (max-width: 350px) {
-      .product-grid { grid-template-columns: 1fr; }
-    }
-    .product-card {
-      background: var(--surface);
+    .item-card {
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .product-visual {
-      height: 132px;
-      position: relative;
+    .item-stage {
+      height: 144px;
+      background: var(--stone);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      position: relative;
+      padding: 14px;
     }
-    .product-cat {
+    .item-tag {
       position: absolute;
-      top: 10px;
-      inset-inline-start: 10px;
+      top: 9px;
+      inset-inline-start: 9px;
       font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
     }
-    .product-body {
-      padding: 12px;
+    .item-body {
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       flex: 1;
     }
-    .product-title {
+    .item-title {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       line-height: 1.45;
+      color: var(--ink);
     }
-    .product-price {
-      font-size: 13px;
+    .item-price {
+      font-size: 12.5px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--ink);
     }
-    .swatch-row {
+    .color-dots {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .swatch {
-      width: 18px;
-      height: 18px;
+    .color-dot {
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
+      border: 1px solid rgba(17, 17, 17, 0.18);
       padding: 0;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
-    .swatch.active {
-      border-color: var(--ink);
-      transform: scale(1.1);
+    .color-dot.active {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 2px;
     }
-    .size-row {
+    .size-chips {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
-    .size-btn {
+    .size-chip {
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 4px 0;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--ink);
+      color: var(--muted);
       cursor: pointer;
     }
-    .size-btn.active {
+    .size-chip.active {
       background: var(--ink);
-      color: #fff;
       border-color: var(--ink);
+      color: #FFFFFF;
     }
     .add-btn {
       margin-top: auto;
@@ -236,22 +222,27 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 12px;
-      border: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
       background: var(--ink);
-      color: #fff;
+      color: #FFFFFF;
       cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
     }
+    .add-btn:active { transform: scale(0.98); }
     .add-btn.added {
-      background: #1f7a53;
+      background: #1B6A45;
+      border-color: #1B6A45;
     }
-    .store-footer {
-      margin: 8px 16px 0;
+
+    /* Footer */
+    .house-footer {
+      margin: 4px 16px 0;
       padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--stone);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -263,72 +254,69 @@
       display: flex;
       gap: 8px;
     }
-    .mini-link {
+    .quiet-link {
       text-decoration: none;
       font-weight: 700;
+      font-size: 12px;
       padding: 7px 12px;
       border-radius: 10px;
-      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
     }
-    .mini-wa { background: #1f7a53; color: #fff; }
-    .mini-tel { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
 
-    /* Floating sticky bottom cart summary */
-    .floating-cart {
+    /* Floating Black Pill Bar */
+    .floating-pill-wrap {
       position: fixed;
-      bottom: 14px;
+      bottom: 16px;
       inset-inline: 16px;
-      max-width: 648px;
-      margin: 0 auto;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 18px;
-      padding: 12px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-      z-index: 400;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 350;
     }
-    .floating-cart.visible { display: flex; }
-    .floating-btn {
+    .floating-pill {
+      pointer-events: auto;
       font-family: inherit;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 20px;
       font-size: 13px;
       font-weight: 700;
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      padding: 9px 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(17, 17, 17, 0.24);
       cursor: pointer;
-      white-space: nowrap;
+      max-width: calc(100vw - 32px);
     }
+    .floating-pill.visible { display: inline-flex; }
+    .pill-sep { opacity: 0.45; }
 
-    /* Slide-up Cart Drawer using native <dialog> */
+    /* Native Slide-Up Cart Drawer */
     dialog.cart-drawer {
       width: min(520px, 100vw);
       max-width: none;
       max-height: 85svh;
       margin: auto auto 0;
       border: 0;
-      border-radius: 24px 24px 0 0;
+      border-radius: 22px 22px 0 0;
       padding: 0;
-      background: var(--surface);
+      background: var(--bg);
       color: var(--ink);
       font-family: inherit;
-      box-shadow: 0 -16px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 -16px 48px rgba(17, 17, 17, 0.18);
       overflow: hidden;
     }
     dialog.cart-drawer[open] {
       display: flex;
       flex-direction: column;
     }
-    dialog.cart-drawer:modal {
-      overscroll-behavior: contain;
-    }
+    dialog.cart-drawer:modal { overscroll-behavior: contain; }
     dialog.cart-drawer::backdrop {
-      background: rgba(20, 18, 16, 0.56);
+      background: rgba(17, 17, 17, 0.46);
       backdrop-filter: blur(4px);
       overflow: hidden;
       overscroll-behavior: contain;
@@ -342,7 +330,7 @@
     }
     .drawer-head h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
     }
     .drawer-close {
@@ -350,10 +338,10 @@
       height: 32px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--stone);
+      color: var(--ink);
       font-size: 18px;
       cursor: pointer;
-      color: var(--ink);
     }
     .drawer-items {
       padding: 14px 18px;
@@ -372,23 +360,23 @@
       border-bottom: 1px solid var(--border);
     }
     .cart-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .cart-item-title { font-size: 13px; font-weight: 700; margin: 0 0 3px; }
-    .cart-item-meta { font-size: 11px; color: var(--muted); }
-    .qty-box {
+    .cart-title { font-size: 13px; font-weight: 700; margin: 0 0 3px; }
+    .cart-meta { font-size: 11.5px; color: var(--muted); }
+    .qty-ctrl {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg);
+      background: var(--stone);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 3px 6px;
+      padding: 2px 6px;
     }
     .qty-btn {
       width: 24px;
       height: 24px;
       border: 0;
       background: transparent;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       color: var(--ink);
@@ -396,36 +384,34 @@
     .drawer-foot {
       padding: 14px 18px 20px;
       border-top: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--stone);
     }
-    .total-row {
+    .total-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
     }
-    .checkout-btn {
+    .wa-checkout {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       text-decoration: none;
-      background: #1f7a53;
-      color: #fff;
+      background: var(--ink);
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       padding: 13px 16px;
-      border-radius: 14px;
-      border: 0;
-      cursor: pointer;
+      border-radius: 12px;
     }
-    .checkout-btn[aria-disabled="true"] {
-      opacity: 0.45;
+    .wa-checkout[aria-disabled="true"] {
+      opacity: 0.4;
       pointer-events: none;
     }
-    .empty-cart {
+    .empty-msg {
       text-align: center;
       padding: 28px 12px;
       color: var(--muted);
@@ -435,58 +421,56 @@
 </head>
 <body>
   <div class="store-shell">
-    <header class="topbar-header">
-      <div>
-        <h1 class="brand-title" data-biz-name>بوتیک ژیوار کرج</h1>
-        <p class="brand-sub" data-biz-addr>کرج، جهانشهر، بلوار ماهان</p>
+    <header class="house-header">
+      <div class="house-brand">
+        <h1 data-biz-name>بوتیک ژیوار کرج</h1>
+        <p data-biz-addr>کرج، جهانشهر، بلوار ماهان</p>
       </div>
-      <button type="button" class="cart-trigger" id="open-cart-btn" aria-controls="cart-drawer">
-        <span>سبد خرید</span>
-        <span class="cart-count" id="header-cart-count">۰</span>
-      </button>
+      <div class="header-actions">
+        <a href="#" class="header-icon-btn" data-wa-link data-wa-text="سلام، برای استعلام موجودی از {name} پیام می‌دهم." aria-label="واتساپ فروشگاه">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5z"/>
+          </svg>
+        </a>
+        <button type="button" class="header-icon-btn" id="open-cart-btn" aria-label="باز کردن سبد خرید" aria-controls="cart-drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-badge" id="header-cart-count">۰</span>
+        </button>
+      </div>
     </header>
 
-    <section class="editorial-banner" aria-label="معرفی کالکشن فصل">
-      <div>
-        <div class="season-tag">کالکشن جدید کرج</div>
-        <h2>استایل مینیمال و انتخاب سایز دقیق</h2>
-        <p>محصولات دلخواهتان را با رنگ و سایز انتخاب کنید و سفارش را یک‌جا در واتساپ ثبت کنید.</p>
-      </div>
-      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(243,196,181,0.9)" stroke-width="1.4" aria-hidden="true" style="flex-shrink:0;">
-        <path d="M6 7l3-3h6l3 3 2 2-3 2-1-1v10H8V10l-1 1-3-2 2-2z"/>
-      </svg>
-    </section>
-
-    <nav class="filter-bar" aria-label="فیلتر دسته‌بندی پوشاک">
-      <button type="button" class="filter-pill active" data-cat="همه">همه محصولات</button>
-      <button type="button" class="filter-pill" data-cat="مانتو">مانتو</button>
-      <button type="button" class="filter-pill" data-cat="شلوار">شلوار</button>
-      <button type="button" class="filter-pill" data-cat="ست">ست</button>
-      <button type="button" class="filter-pill" data-cat="اکسسوری">اکسسوری</button>
+    <nav class="cat-tabs" role="tablist" aria-label="دسته‌بندی پوشاک">
+      <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat="همه">همه</button>
+      <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="مانتو و کت">مانتو و کت</button>
+      <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="شلوار">شلوار</button>
+      <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="اکسسوری">اکسسوری</button>
     </nav>
 
     <main>
-      <section class="product-grid" id="product-grid" aria-label="لیست محصولات"></section>
+      <section class="lookbook-grid" id="product-grid" aria-label="محصولات بوتیک"></section>
 
-      <footer class="store-footer">
+      <footer class="house-footer">
         <div>
           <strong data-biz-name>بوتیک ژیوار کرج</strong>
           <div style="color:var(--muted);margin-top:2px;" data-biz-addr>کرج، جهانشهر، بلوار ماهان</div>
         </div>
         <div class="footer-links">
-          <a href="#" class="mini-link mini-wa" data-wa-link data-wa-text="سلام، برای استعلام موجودی از {name} پیام می‌دهم.">واتساپ</a>
-          <a href="#" class="mini-link mini-tel" data-tel-link>تماس</a>
+          <a href="#" class="quiet-link" data-wa-link data-wa-text="سلام، برای استعلام سایز از {name} پیام می‌دهم.">واتساپ</a>
+          <a href="#" class="quiet-link" data-tel-link>تماس</a>
         </div>
       </footer>
     </main>
   </div>
 
-  <div class="floating-cart" id="floating-cart">
-    <div>
-      <div style="font-size:12px;opacity:0.8;" id="floating-count-label">۰ کالا در سبد</div>
-      <strong style="font-size:14px;" id="floating-total-label">۰ تومان</strong>
-    </div>
-    <button type="button" class="floating-btn" id="floating-open-btn">مشاهده سبد و ثبت سفارش</button>
+  <div class="floating-pill-wrap">
+    <button type="button" class="floating-pill" id="floating-cart-pill">
+      <span id="pill-count">سبد خرید (۰)</span>
+      <span class="pill-sep" aria-hidden="true">•</span>
+      <span id="pill-total">۰ تومان</span>
+    </button>
   </div>
 
   <dialog id="cart-drawer" class="cart-drawer" closedby="any" aria-labelledby="cart-title">
@@ -496,11 +480,11 @@
     </div>
     <div class="drawer-items" id="drawer-items"></div>
     <div class="drawer-foot">
-      <div class="total-row">
-        <span>جمع کل سفارش</span>
+      <div class="total-line">
+        <span>جمع کل</span>
         <span id="drawer-total">۰ تومان</span>
       </div>
-      <a id="wa-checkout-btn" class="checkout-btn" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+      <a id="wa-checkout-btn" class="wa-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
         ثبت سفارش در واتساپ
       </a>
     </div>
@@ -520,81 +504,75 @@
       const PRODUCTS = [
         {
           id: 'p1',
-          cat: 'مانتو',
+          cat: 'مانتو و کت',
           name: 'مانتو کتان لینن برش آزاد',
           price: 1680000,
-          gradient: 'linear-gradient(135deg, #e7dfd5 0%, #c8b6a2 100%)',
           colors: [
-            { name: 'کرم شنی', hex: '#d8c7b3' },
-            { name: 'مشکی', hex: '#1e1d1c' },
-            { name: 'زیتونی', hex: '#5f6b51' }
+            { name: 'کرم شنی', hex: '#D8C7B3' },
+            { name: 'مشکی', hex: '#141414' },
+            { name: 'زیتونی', hex: '#5E6952' }
           ],
-          icon: '<path d="M8 4h8l3 4-2 2-1-1v11H8V9L7 10 5 8l3-4z"/><path d="M12 4v16"/>'
+          svg: '<path d="M8 4h8l3 4-2.2 1.8L16 9v11H8V9l-.8.8L5 8l3-4z"/><path d="M12 4v16"/><path d="M9.5 13.5h1.5M13 13.5h1.5"/>'
         },
         {
           id: 'p2',
-          cat: 'مانتو',
-          name: 'کت‌مانتو کرپ مازراتی مجلسی',
+          cat: 'مانتو و کت',
+          name: 'کت کرپ مازراتی یقه انگلیسی',
           price: 2150000,
-          gradient: 'linear-gradient(135deg, #e2d5d1 0%, #b88b7d 100%)',
           colors: [
-            { name: 'مکا', hex: '#7a594c' },
-            { name: 'سرمه‌ای', hex: '#23314c' },
-            { name: 'شیری', hex: '#f2ece4' }
+            { name: 'مکا', hex: '#7A594C' },
+            { name: 'سرمه‌ای', hex: '#22304A' },
+            { name: 'استخوانی', hex: '#EAE4DA' }
           ],
-          icon: '<path d="M7 5l5 3 5-3 3 4-2 2-1-1v10H7V10l-1 1-2-2 3-4z"/>'
+          svg: '<path d="M7 5l5 3.5L17 5l3 4-2 2-1-1v10H7V10l-1 1-2-2 3-4z"/><path d="M12 8.5V20"/>'
         },
         {
           id: 'p3',
           cat: 'شلوار',
-          name: 'شلوار وایدلگ پارچه‌ای کمرپهن',
+          name: 'شلوار وایدلگ کمرپهن پارچه‌ای',
           price: 1180000,
-          gradient: 'linear-gradient(135deg, #dce1e7 0%, #9faab8 100%)',
           colors: [
-            { name: 'طوسی ذغالی', hex: '#3f454d' },
-            { name: 'مشکی', hex: '#18181b' },
-            { name: 'استخوانی', hex: '#e7e2d8' }
+            { name: 'ذغالی', hex: '#3D4249' },
+            { name: 'مشکی', hex: '#141414' },
+            { name: 'شیری', hex: '#ECE7DE' }
           ],
-          icon: '<path d="M7 4h10l1.5 16h-4.5l-2-10-2 10H5.5L7 4z"/>'
+          svg: '<path d="M7 4h10l1.6 16h-4.6l-2-10-2 10H5.4L7 4z"/><path d="M7 7.5h10"/>'
         },
         {
           id: 'p4',
-          cat: 'ست',
-          name: 'ست شومیز و شلوار پاییزه',
-          price: 2490000,
-          gradient: 'linear-gradient(135deg, #eadcd2 0%, #c48f78 100%)',
+          cat: 'شلوار',
+          name: 'شلوار راسته مام‌استایل لینن',
+          price: 1290000,
           colors: [
-            { name: 'آجری ملایم', hex: '#a65742' },
-            { name: 'نسکافه‌ای', hex: '#9b7b63' },
-            { name: 'مشکی', hex: '#1e1d1c' }
+            { name: 'بژ روشن', hex: '#D7CBB9' },
+            { name: 'قهوه‌ای', hex: '#63493B' },
+            { name: 'مشکی', hex: '#141414' }
           ],
-          icon: '<rect x="5" y="4" width="14" height="8" rx="2"/><path d="M7 13h10l1 7H6l1-7z"/>'
+          svg: '<path d="M7.5 4h9l1 16h-4.2l-1.3-9.5L10.7 20H6.5l1-16z"/><path d="M7.5 7.5h9"/>'
         },
         {
           id: 'p5',
-          cat: 'ست',
-          name: 'ست جلیقه و شلوار رسمی',
-          price: 2650000,
-          gradient: 'linear-gradient(135deg, #d8dedc 0%, #8ea39d 100%)',
+          cat: 'مانتو و کت',
+          name: 'شکت پاییزه بافت مینیمال',
+          price: 2490000,
           colors: [
-            { name: 'یشمی دودی', hex: '#49635d' },
-            { name: 'کرم روشن', hex: '#dfd5c5' },
-            { name: 'مشکی', hex: '#18181b' }
+            { name: 'سنگ‌رنگ', hex: '#B7B0A4' },
+            { name: 'شکلاتی', hex: '#4E392F' },
+            { name: 'مشکی', hex: '#141414' }
           ],
-          icon: '<path d="M7 4h10v8l-5 2-5-2V4z"/><path d="M8 14h8l1 6H7l1-6z"/>'
+          svg: '<path d="M7 4h10l3 4-2 2-1-1v11H7V9l-1 1-2-2 3-4z"/><rect x="9" y="10" width="2.5" height="2.5"/><rect x="12.5" y="10" width="2.5" height="2.5"/>'
         },
         {
           id: 'p6',
           cat: 'اکسسوری',
           name: 'کیف دوشی چرم گیاهی مینیمال',
           price: 1320000,
-          gradient: 'linear-gradient(135deg, #e5d7cc 0%, #a57d63 100%)',
           colors: [
-            { name: 'عسلی', hex: '#9c663d' },
-            { name: 'مشکی', hex: '#1c1917' },
-            { name: 'زرشکی', hex: '#6f2632' }
+            { name: 'عسلی', hex: '#9A633C' },
+            { name: 'مشکی', hex: '#141414' },
+            { name: 'برگاندی', hex: '#682530' }
           ],
-          icon: '<rect x="5" y="9" width="14" height="11" rx="2.5"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'
+          svg: '<rect x="5" y="9" width="14" height="11" rx="2"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M9.5 13.5h5"/>'
         }
       ];
 
@@ -612,15 +590,15 @@
       const drawerTotalEl = document.getElementById('drawer-total');
       const waCheckoutBtn = document.getElementById('wa-checkout-btn');
       const headerCountEl = document.getElementById('header-cart-count');
-      const floatingCart = document.getElementById('floating-cart');
-      const floatingCountEl = document.getElementById('floating-count-label');
-      const floatingTotalEl = document.getElementById('floating-total-label');
+      const floatingPill = document.getElementById('floating-cart-pill');
+      const pillCountEl = document.getElementById('pill-count');
+      const pillTotalEl = document.getElementById('pill-total');
 
       KarajDemo.setupDialogLightDismiss(drawer);
 
       function buildCartWhatsAppUrl() {
         if (!cart.length) return '#';
-        const lines = ['سلام وقت بخیر 🛍️', 'سفارش جدید از فروشگاه آنلاین ' + cfg.name + ':'];
+        const lines = ['سلام وقت بخیر،', 'سفارش آنلاین از ' + cfg.name + ':'];
         let total = 0;
         cart.forEach((item, idx) => {
           const subtotal = item.price * item.qty;
@@ -631,7 +609,7 @@
             ' × ' + KarajDemo.toPersianDigits(item.qty) + ' = ' + KarajDemo.formatToman(subtotal)
           );
         });
-        lines.push('جمع کل: ' + KarajDemo.formatToman(total));
+        lines.push('مجموع سفارش: ' + KarajDemo.formatToman(total));
         return cfg.buildWhatsAppUrl(lines.join('\n')) || '#';
       }
 
@@ -640,16 +618,16 @@
         const totalAmount = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
         headerCountEl.textContent = KarajDemo.toPersianDigits(totalQty);
-        floatingCountEl.textContent = KarajDemo.toPersianDigits(totalQty) + ' کالا در سبد';
-        floatingTotalEl.textContent = KarajDemo.formatToman(totalAmount);
-        floatingCart.classList.toggle('visible', totalQty > 0);
+        pillCountEl.textContent = 'سبد خرید (' + KarajDemo.toPersianDigits(totalQty) + ')';
+        pillTotalEl.textContent = KarajDemo.formatToman(totalAmount);
+        floatingPill.classList.toggle('visible', totalQty > 0);
         drawerTotalEl.textContent = KarajDemo.formatToman(totalAmount);
 
         drawerItemsEl.textContent = '';
         if (!cart.length) {
           const empty = document.createElement('div');
-          empty.className = 'empty-cart';
-          empty.textContent = 'سبد خرید شما هنوز خالی است. از لیست محصولات انتخاب کنید.';
+          empty.className = 'empty-msg';
+          empty.textContent = 'سبد خرید شما خالی است.';
           drawerItemsEl.appendChild(empty);
           waCheckoutBtn.setAttribute('href', '#');
           waCheckoutBtn.setAttribute('aria-disabled', 'true');
@@ -662,47 +640,48 @@
 
           const info = document.createElement('div');
           const title = document.createElement('p');
-          title.className = 'cart-item-title';
+          title.className = 'cart-title';
           title.textContent = item.name;
           const meta = document.createElement('div');
-          meta.className = 'cart-item-meta';
-          meta.textContent = 'سایز ' + item.size + ' • رنگ ' + item.color + ' • ' + KarajDemo.formatToman(item.price);
+          meta.className = 'cart-meta';
+          meta.textContent = 'سایز ' + item.size + ' • ' + item.color + ' • ' + KarajDemo.formatToman(item.price);
           info.appendChild(title);
           info.appendChild(meta);
 
-          const qtyBox = document.createElement('div');
-          qtyBox.className = 'qty-box';
+          const qtyCtrl = document.createElement('div');
+          qtyCtrl.className = 'qty-ctrl';
 
-          const plusBtn = document.createElement('button');
-          plusBtn.type = 'button';
-          plusBtn.className = 'qty-btn';
-          plusBtn.setAttribute('aria-label', 'افزایش تعداد');
-          plusBtn.textContent = '+';
-          plusBtn.addEventListener('click', () => {
+          const plus = document.createElement('button');
+          plus.type = 'button';
+          plus.className = 'qty-btn';
+          plus.setAttribute('aria-label', 'افزایش تعداد');
+          plus.textContent = '+';
+          plus.addEventListener('click', () => {
             item.qty += 1;
             syncCartUI();
           });
 
-          const qtyNum = document.createElement('span');
-          qtyNum.textContent = KarajDemo.toPersianDigits(item.qty);
+          const count = document.createElement('span');
+          count.style.fontSize = '13px';
+          count.textContent = KarajDemo.toPersianDigits(item.qty);
 
-          const minusBtn = document.createElement('button');
-          minusBtn.type = 'button';
-          minusBtn.className = 'qty-btn';
-          minusBtn.setAttribute('aria-label', 'کاهش تعداد');
-          minusBtn.textContent = '−';
-          minusBtn.addEventListener('click', () => {
+          const minus = document.createElement('button');
+          minus.type = 'button';
+          minus.className = 'qty-btn';
+          minus.setAttribute('aria-label', 'کاهش تعداد');
+          minus.textContent = '−';
+          minus.addEventListener('click', () => {
             item.qty -= 1;
             if (item.qty <= 0) cart.splice(idx, 1);
             syncCartUI();
           });
 
-          qtyBox.appendChild(plusBtn);
-          qtyBox.appendChild(qtyNum);
-          qtyBox.appendChild(minusBtn);
+          qtyCtrl.appendChild(plus);
+          qtyCtrl.appendChild(count);
+          qtyCtrl.appendChild(minus);
 
           row.appendChild(info);
-          row.appendChild(qtyBox);
+          row.appendChild(qtyCtrl);
           drawerItemsEl.appendChild(row);
         });
 
@@ -734,98 +713,101 @@
 
         list.forEach((p) => {
           const card = document.createElement('article');
-          card.className = 'product-card';
+          card.className = 'item-card';
 
-          const visual = document.createElement('div');
-          visual.className = 'product-visual';
-          visual.style.background = p.gradient;
+          const stage = document.createElement('div');
+          stage.className = 'item-stage';
 
-          const badge = document.createElement('span');
-          badge.className = 'product-cat';
-          badge.textContent = p.cat;
-          visual.appendChild(badge);
+          const tag = document.createElement('span');
+          tag.className = 'item-tag';
+          tag.textContent = p.cat;
+          stage.appendChild(tag);
 
-          const svgWrap = document.createElement('div');
-          svgWrap.innerHTML = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="rgba(22,21,20,0.72)" stroke-width="1.4" aria-hidden="true">' + p.icon + '</svg>';
-          visual.appendChild(svgWrap);
+          const art = document.createElement('div');
+          art.innerHTML = '<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#222220" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p.svg + '</svg>';
+          stage.appendChild(art);
 
           const body = document.createElement('div');
-          body.className = 'product-body';
+          body.className = 'item-body';
 
-          const title = document.createElement('h3');
-          title.className = 'product-title';
+          const title = document.createElement('h2');
+          title.className = 'item-title';
           title.textContent = p.name;
 
           const price = document.createElement('div');
-          price.className = 'product-price';
+          price.className = 'item-price';
           price.textContent = KarajDemo.formatToman(p.price);
 
-          const swatchRow = document.createElement('div');
-          swatchRow.className = 'swatch-row';
+          const dots = document.createElement('div');
+          dots.className = 'color-dots';
           p.colors.forEach((c) => {
-            const sw = document.createElement('button');
-            sw.type = 'button';
-            sw.className = 'swatch' + (selections[p.id].color === c.name ? ' active' : '');
-            sw.style.background = c.hex;
-            sw.setAttribute('title', c.name);
-            sw.setAttribute('aria-label', 'رنگ ' + c.name);
-            sw.addEventListener('click', () => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'color-dot' + (selections[p.id].color === c.name ? ' active' : '');
+            dot.style.background = c.hex;
+            dot.setAttribute('title', c.name);
+            dot.setAttribute('aria-label', 'رنگ ' + c.name);
+            dot.addEventListener('click', () => {
               selections[p.id].color = c.name;
-              swatchRow.querySelectorAll('.swatch').forEach((el) => el.classList.toggle('active', el === sw));
+              dots.querySelectorAll('.color-dot').forEach((d) => d.classList.toggle('active', d === dot));
             });
-            swatchRow.appendChild(sw);
+            dots.appendChild(dot);
           });
 
-          const sizeRow = document.createElement('div');
-          sizeRow.className = 'size-row';
+          const sizes = document.createElement('div');
+          sizes.className = 'size-chips';
           SIZES.forEach((sz) => {
             const sb = document.createElement('button');
             sb.type = 'button';
-            sb.className = 'size-btn' + (selections[p.id].size === sz ? ' active' : '');
+            sb.className = 'size-chip' + (selections[p.id].size === sz ? ' active' : '');
             sb.textContent = sz;
             sb.addEventListener('click', () => {
               selections[p.id].size = sz;
-              sizeRow.querySelectorAll('.size-btn').forEach((el) => el.classList.toggle('active', el === sb));
+              sizes.querySelectorAll('.size-chip').forEach((el) => el.classList.toggle('active', el === sb));
             });
-            sizeRow.appendChild(sb);
+            sizes.appendChild(sb);
           });
 
           const addBtn = document.createElement('button');
           addBtn.type = 'button';
           addBtn.className = 'add-btn';
-          addBtn.textContent = 'افزودن به سبد';
+          addBtn.textContent = '+ افزودن';
           addBtn.addEventListener('click', () => {
             addToCart(p);
             addBtn.classList.add('added');
             addBtn.textContent = 'اضافه شد ✓';
             setTimeout(() => {
               addBtn.classList.remove('added');
-              addBtn.textContent = 'افزودن به سبد';
-            }, 900);
+              addBtn.textContent = '+ افزودن';
+            }, 850);
           });
 
           body.appendChild(title);
           body.appendChild(price);
-          body.appendChild(swatchRow);
-          body.appendChild(sizeRow);
+          body.appendChild(dots);
+          body.appendChild(sizes);
           body.appendChild(addBtn);
 
-          card.appendChild(visual);
+          card.appendChild(stage);
           card.appendChild(body);
           gridEl.appendChild(card);
         });
       }
 
-      document.querySelectorAll('.filter-pill').forEach((btn) => {
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeCat = btn.getAttribute('data-cat');
-          document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.cat-tab').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
           renderProducts();
         });
       });
 
       document.getElementById('open-cart-btn').addEventListener('click', () => drawer.showModal());
-      document.getElementById('floating-open-btn').addEventListener('click', () => drawer.showModal());
+      floatingPill.addEventListener('click', () => drawer.showModal());
       document.getElementById('close-cart-btn').addEventListener('click', () => drawer.close());
 
       renderProducts();
