@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
   <title>سالن زیبایی | نوبت‌دهی آنلاین</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -688,7 +689,7 @@
     </div>
   </dialog>
 
-  <script src="shared.js"></script>
+  <script src="shared.js?v=2"></script>
   <script>
     (function () {
       const cfg = KarajDemo.init({
@@ -741,9 +742,16 @@
       KarajDemo.setupDialogLightDismiss(bookingSheet);
       KarajDemo.setupDialogLightDismiss(confirmDialog);
 
-      if (!cfg.hasPassedMobile) {
-        submitBtn.textContent = 'ثبت قطعی درخواست نوبت';
+      const defaultSubmitHtml = submitBtn.innerHTML;
+      function syncSubmitBtn() {
+        if (cfg.hasPassedMobile) {
+          submitBtn.innerHTML = defaultSubmitHtml;
+        } else {
+          submitBtn.textContent = 'ثبت قطعی درخواست نوبت';
+        }
       }
+      syncSubmitBtn();
+      document.addEventListener('karajdemo:updated', syncSubmitBtn);
 
       function syncSelected() {
         const formattedPrice = KarajDemo.formatToman(selectedService.price);

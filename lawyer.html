@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
   <title>دفتر وکالت | رزرو وقت مشاوره حقوقی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -457,7 +458,7 @@
     </div>
   </dialog>
 
-  <script src="shared.js"></script>
+  <script src="shared.js?v=2"></script>
   <script>
     (function () {
       const cfg = KarajDemo.init({
@@ -483,9 +484,16 @@
 
       KarajDemo.setupDialogLightDismiss(dialog);
 
-      if (!cfg.hasPassedMobile) {
-        submitBtn.textContent = 'ثبت درخواست وقت مشاوره';
+      const defaultSubmitHtml = submitBtn.innerHTML;
+      function syncSubmitBtn() {
+        if (cfg.hasPassedMobile) {
+          submitBtn.innerHTML = defaultSubmitHtml;
+        } else {
+          submitBtn.textContent = 'ثبت درخواست وقت مشاوره';
+        }
       }
+      syncSubmitBtn();
+      document.addEventListener('karajdemo:updated', syncSubmitBtn);
 
       document.querySelectorAll('#practice-grid .practice-card').forEach((card) => {
         card.addEventListener('click', () => {

@@ -284,6 +284,8 @@
             phone: entry.p || url.phone,
             addr: url.addr
           });
+          if (typeof opts.onUpdate === 'function') opts.onUpdate(cfg);
+          document.dispatchEvent(new CustomEvent('karajdemo:updated', { detail: cfg }));
         })
         .catch(() => {});
     }
