@@ -91,6 +91,7 @@
       return val ? val.trim() : '';
     };
     return {
+      id: getClean('id'),
       name: getClean('name'),
       phone: getClean('phone'),
       addr: getClean('addr')
@@ -98,7 +99,12 @@
   }
 
   function injectTopBar(name, theme) {
-    if (document.getElementById('karaj-demo-topbar')) return;
+    const existing = document.getElementById('karaj-demo-topbar');
+    if (existing) {
+      const existingLabel = existing.querySelector('[data-topbar-label]');
+      if (existingLabel) existingLabel.textContent = 'پیش‌نمایش اختصاصی برای ' + name;
+      return;
+    }
 
     const palette = theme === 'light'
       ? { bg: 'rgba(24, 24, 27, 0.94)', fg: '#fafaf9', border: 'rgba(255,255,255,0.12)', pill: 'rgba(255,255,255,0.12)' }
@@ -136,6 +142,7 @@
     dot.style.cssText = 'width:7px;height:7px;border-radius:50%;background:#34d399;flex-shrink:0;box-shadow:0 0 8px rgba(52,211,153,0.7);';
 
     const label = document.createElement('span');
+    label.setAttribute('data-topbar-label', '');
     label.style.cssText = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
     label.textContent = 'پیش‌نمایش اختصاصی برای ' + name;
 
@@ -194,60 +201,94 @@
   function init(options) {
     const opts = options || {};
     const url = getUrlParams();
-
-    const name = url.name || opts.defaultName || 'کسب‌وکار کرج';
-    const addr = url.addr || opts.defaultAddr || 'کرج، گوهردشت، بلوار آزادی';
-    const passedPhone = url.phone;
-    const displayPhone = passedPhone || opts.defaultPhone || '09123456789';
-
-    const passedWaPhone = normalizeIranMobile(passedPhone);
-    const defaultWaPhone = normalizeIranMobile(opts.defaultPhone || '09123456789');
-    const waPhone = passedWaPhone || defaultWaPhone;
-    const hasPassedMobile = Boolean(passedWaPhone);
-    const telHref = buildTelHref(displayPhone);
-
-    // Safe textContent injection (never innerHTML with URL params)
-    document.querySelectorAll('[data-biz-name]').forEach((el) => {
-      el.textContent = name;
-    });
-    document.querySelectorAll('[data-biz-addr]').forEach((el) => {
-      el.textContent = addr;
-    });
-    document.querySelectorAll('[data-biz-phone]').forEach((el) => {
-      el.textContent = formatDisplayPhone(displayPhone);
-    });
-    document.querySelectorAll('[data-tel-link]').forEach((el) => {
-      el.setAttribute('href', telHref);
-    });
-    document.querySelectorAll('[data-wa-link]').forEach((el) => {
-      const customText = el.getAttribute('data-wa-text') || ('سلام، از صفحه اختصاصی ' + name + ' پیام می‌دهم.');
-      const resolved = customText.replace(/\{name\}/g, name);
-      if (waPhone) {
-        el.setAttribute('href', buildWhatsAppUrl(waPhone, resolved));
-        el.setAttribute('target', '_blank');
-        el.setAttribute('rel', 'noopener noreferrer');
-      }
-    });
-
-    if (opts.titleSuffix) {
-      document.title = name + ' | ' + opts.titleSuffix;
-    }
-
-    if (opts.showTopBar !== false) {
-      injectTopBar(name, opts.topBarTheme || 'dark');
-    }
-
-    return {
-      name,
-      addr,
-      passedPhone,
-      displayPhone,
-      formattedPhone: formatDisplayPhone(displayPhone),
-      waPhone,
-      hasPassedMobile,
-      telHref,
-      buildWhatsAppUrl: (message) => buildWhatsAppUrl(waPhone, message)
+    const cfg = {
+      name: '',
+      addr: '',
+      passedPhone: '',
+      displayPhone: '',
+      formattedPhone: '',
+      waPhone: '',
+      hasPassedMobile: false,
+      telHref: '',
+      buildWhatsAppUrl: (message) => buildWhatsAppUrl(cfg.waPhone, message)
     };
+
+    function apply(source) {
+      const name = source.name || opts.defaultName || 'کسب‌وکار کرج';
+      const addr = source.addr || opts.defaultAddr || 'کرج، گوهردشت، بلوار آزادی';
+      const passedPhone = source.phone || '';
+      const displayPhone = passedPhone || opts.defaultPhone || '09123456789';
+
+      const passedWaPhone = normalizeIranMobile(passedPhone);
+      const defaultWaPhone = normalizeIranMobile(opts.defaultPhone || '09123456789');
+      const waPhone = passedWaPhone || defaultWaPhone;
+      const hasPassedMobile = Boolean(passedWaPhone);
+      const telHref = buildTelHref(displayPhone);
+
+      cfg.name = name;
+      cfg.addr = addr;
+      cfg.passedPhone = passedPhone;
+      cfg.displayPhone = displayPhone;
+      cfg.formattedPhone = formatDisplayPhone(displayPhone);
+      cfg.waPhone = waPhone;
+      cfg.hasPassedMobile = hasPassedMobile;
+      cfg.telHref = telHref;
+
+      // Safe textContent injection (never innerHTML with URL params)
+      document.querySelectorAll('[data-biz-name]').forEach((el) => {
+        el.textContent = name;
+      });
+      document.querySelectorAll('[data-biz-addr]').forEach((el) => {
+        el.textContent = addr;
+      });
+      document.querySelectorAll('[data-biz-phone]').forEach((el) => {
+        el.textContent = cfg.formattedPhone;
+      });
+      document.querySelectorAll('[data-tel-link]').forEach((el) => {
+        el.setAttribute('href', telHref);
+      });
+      document.querySelectorAll('[data-wa-link]').forEach((el) => {
+        const customText = el.getAttribute('data-wa-text') || ('سلام، از صفحه اختصاصی ' + name + ' پیام می‌دهم.');
+        const resolved = customText.replace(/\{name\}/g, name);
+        if (waPhone) {
+          el.setAttribute('href', buildWhatsAppUrl(waPhone, resolved));
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+
+      const monogram = document.getElementById('salon-monogram');
+      if (monogram) {
+        monogram.textContent = Array.from(name.trim())[0] || 'س';
+      }
+
+      if (opts.titleSuffix) {
+        document.title = name + ' | ' + opts.titleSuffix;
+      }
+
+      if (opts.showTopBar !== false) {
+        injectTopBar(name, opts.topBarTheme || 'dark');
+      }
+    }
+
+    apply(url);
+
+    if (url.id) {
+      fetch('./leads.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const entry = data && data[url.id];
+          if (!entry) return;
+          apply({
+            name: entry.n || url.name,
+            phone: entry.p || url.phone,
+            addr: url.addr
+          });
+        })
+        .catch(() => {});
+    }
+
+    return cfg;
   }
 
   window.KarajDemo = {
